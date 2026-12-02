@@ -7,11 +7,11 @@
 
 ## Identidade do curso
 
-- **courseId (meta `ARCKHê-course` e namespace `ARCKHê.<courseId>`):** `cccache`
+- **courseId (meta `ARCKHÉ-course` e namespace `ARCKHÉ.<courseId>`):** `cccache`
 - **TêÂ­tulo:** `cccache ê¢â¬â Prompt Caching no Claude Code`
 - **SubtêÂ­tulo/promessa:** Entenda de verdade o cache que roda por baixo quando vocêÂª conversa com o Claude Code ê¢â¬â o que reaproveita, o que quebra, e como pagar 10% em vez de 100% pelo contexto.
 - **PêÂºblico:** quem usa o Claude Code no dia a dia e quer economia, velocidade e contexto controlado (nêÂ£o precisa ser dev de API).
-- **Offline-first:** curso 100% `file://`. SEM dependêÂªncia de rede. SVGs inline obrigatêÂ³rios (nada de ARCKHêimg/CDN de imagem). Tailwind via CDN êÂ© o êÂºnico externo (padrêÂ£o da skill).
+- **Offline-first:** curso 100% `file://`. SEM dependêÂªncia de rede. SVGs inline obrigatêÂ³rios (nada de ARCKHÉimg/CDN de imagem). Tailwind via CDN êÂ© o êÂºnico externo (padrêÂ£o da skill).
 
 ## Paleta por trilha
 
@@ -24,14 +24,14 @@
 ## Contrato de assets (DRY ê¢â¬â referenciar, nêÂ£o colar o par learn.css/learn.js)
 
 - Assets compartilhados: `assets/learn.css` e `assets/learn.js` (construêÂ­dos pelo agente FundaêÂ§êÂ£o).
-- **Anti-FOUC** e **`ARCKHê.init()`** sêÂ£o SEMPRE snippets inline curtos em cada pêÂ¡gina (nunca externalizados).
+- **Anti-FOUC** e **`ARCKHÉ.init()`** sêÂ£o SEMPRE snippets inline curtos em cada pêÂ¡gina (nunca externalizados).
 - Caminhos relativos por profundidade:
   - Landing `index.html` (raiz): `assets/learn.css`, `assets/learn.js`
   - Trilha `curso/trilhaN/index.html` e mêÂ³dulos `curso/trilhaN/modulo-*.html`: `../../assets/learn.css`, `../../assets/learn.js`
 
 ## Nav (idêÂªntico em TODAS as pêÂ¡ginas ê¢â¬â erro #13)
 
-Logo ARCKHê + `ARCKHê AI` (`text-sky-400`, link `https://ARCKHê AI`) + 3 botêÂµes de trilha + theme toggle. Trilha ativa destacada. Links relativos por profundidade:
+Logo ARCKHÉ + `ARCKHÉ AI` (`text-sky-400`, link `https://ARCKHÉ AI`) + 3 botêÂµes de trilha + theme toggle. Trilha ativa destacada. Links relativos por profundidade:
 
 - Da **landing** (raiz): `curso/trilha1/index.html`, `curso/trilha2/index.html`, `curso/trilha3/index.html`
 - De uma **pêÂ¡gina em `curso/trilhaN/`**: `../trilha1/index.html`, `../trilha2/index.html`, `../trilha3/index.html`, e a landing em `../../index.html`
@@ -40,7 +40,7 @@ RêÂ³tulos dos botêÂµes: `Fundamentos` (T1), `TêÂ©cnico` (T2), `Bo
 
 ## Manifesto do curso (erro #28 ê¢â¬â COLAR IDêÅ NTICO no `<head>` de TODA pêÂ¡gina)
 
-Cada agente ajusta a forma exata ao LEARN-LAYER êÂ§1.7/êÂ§3.9, mas mantêÂ©m estes `id`/`title`/`topics`/`href` SEM alterar. `topics` casa 1:1 com os `data-ARCKHê-topic="<moduloId>#<topicoId>"` reais de cada mêÂ³dulo.
+Cada agente ajusta a forma exata ao LEARN-LAYER êÂ§1.7/êÂ§3.9, mas mantêÂ©m estes `id`/`title`/`topics`/`href` SEM alterar. `topics` casa 1:1 com os `data-ARCKHÉ-topic="<moduloId>#<topicoId>"` reais de cada mêÂ³dulo.
 
 ```json
 {
@@ -168,10 +168,10 @@ Cada agente ajusta a forma exata ao LEARN-LAYER êÂ§1.7/êÂ§3.9, mas man
 ---
 
 ## Checklist de consistêÂªncia entre agentes (conferir antes de entregar cada pêÂ¡gina)
-1. `courseId = cccache` no `<meta name="ARCKHê-course">` e no namespace.
+1. `courseId = cccache` no `<meta name="ARCKHÉ-course">` e no namespace.
 2. Manifesto IDêÅ NTICO (o JSON acima) no `<head>` de toda pêÂ¡gina.
-3. Nav idêÂªntico (3 trilhas + ARCKHê AI sky + theme toggle), links relativos certos pela profundidade.
+3. Nav idêÂªntico (3 trilhas + ARCKHÉ AI sky + theme toggle), links relativos certos pela profundidade.
 4. `../../assets/learn.css` e `../../assets/learn.js` nas pêÂ¡ginas de `curso/trilhaN/`; `assets/...` na landing.
 5. Cores: T1 emerald, T2 blue, T3 purple.
 6. Cada mêÂ³dulo: ê¢â°Â¥6 têÂ³picos, 500ê¢â¬â800 linhas, ê¢â°Â¥1 SVG futurista inline, variedade de componentes; mêÂ³dulos têÂ©cnicos/prêÂ¡ticos com ê¢â°Â¥1 exemplo copy-run; mêÂ³dulos de fundamento definem termos inline.
-7. Anti-FOUC inline primeiro no `<head>`; `ARCKHê.init()` por êÂºltimo.
+7. Anti-FOUC inline primeiro no `<head>`; `ARCKHÉ.init()` por êÂºltimo.

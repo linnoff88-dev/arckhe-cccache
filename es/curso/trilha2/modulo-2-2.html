@@ -4,20 +4,20 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="cccache" name="ARCKHê-course"/>
+<meta content="cccache" name="ARCKHÉ-course"/>
 <title>MêÂ³dulo 2.2 êÂ· Skills y herramientas: adjuntar vs. dividir | cccache</title>
 <!-- 1) ANTI-FOUC -->
 <script>
     (function () {
       try {
-        var p = JSON.parse(localStorage.getItem('ARCKHê.prefs') || '{}');
+        var p = JSON.parse(localStorage.getItem('ARCKHÉ.prefs') || '{}');
         var d = document.documentElement;
         var dark = p.theme ? p.theme !== 'claro' : (localStorage.getItem('theme') !== 'light');
         if (dark) { d.classList.add('dark'); } else { d.classList.remove('dark'); }
-        if (p.theme && p.theme !== 'ARCKHê-dark' && p.theme !== 'claro') { d.setAttribute('data-theme', p.theme); }
+        if (p.theme && p.theme !== 'ARCKHÉ-dark' && p.theme !== 'claro') { d.setAttribute('data-theme', p.theme); }
         if (p.font) { d.setAttribute('data-font', p.font); }
         if (p.accent) { d.setAttribute('data-accent', p.accent); }
-        if (p.fontScale) { d.style.setProperty('--fs-root', p.fontScale + '%'); d.style.setProperty('--ARCKHê-font-scale', p.fontScale); d.style.fontSize = p.fontScale + '%'; }
+        if (p.fontScale) { d.style.setProperty('--fs-root', p.fontScale + '%'); d.style.setProperty('--ARCKHÉ-font-scale', p.fontScale); d.style.fontSize = p.fontScale + '%'; }
         if (p.lineWidth) { d.style.setProperty('--measure', p.lineWidth + 'ch'); }
         if (p.leading) { d.style.setProperty('--lh-body', p.leading); }
         d.style.colorScheme = (p.theme === 'claro' || p.theme === 'sepia') ? 'light' : 'dark';
@@ -25,7 +25,7 @@
     })();
   </script>
 <!-- 2) MANIFESTO (erro #28 ê¢â¬â idêÂªntico em toda pêÂ¡gina) -->
-<script data-ARCKHê-manifest="" type="application/json">
+<script data-ARCKHÉ-manifest="" type="application/json">
 {
   "course": { "id": "cccache", "title": "cccache ê¢â¬â Prompt Caching no Claude Code" },
   "tracks": [
@@ -73,7 +73,7 @@
 <style>
     body { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
     .dark body { background-color: #111827; }
-    [id^="topico-"], [id^="modulo-"], section[data-ARCKHê-topic] { scroll-margin-top: 5rem; }
+    [id^="topico-"], [id^="modulo-"], section[data-ARCKHÉ-topic] { scroll-margin-top: 5rem; }
 
     html:not(.dark) body { background-color: #f8fafc; }
     html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
@@ -131,8 +131,8 @@
 <link href="../../../assets/learn.css" rel="stylesheet"/>
 <link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-cccache/es/curso/trilha2/"/><link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-cccache/en/es/curso/trilha2/"/><link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-cccache/es/es/curso/trilha2/"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHê-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha2/modulo-2-2.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="../../../en/curso/trilha2/modulo-2-2.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="modulo-2-2.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">ES</a></div>
-<a class="ARCKHê-skip" href="#conteudo">Saltar al contenido</a>
+<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha2/modulo-2-2.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="../../../en/curso/trilha2/modulo-2-2.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="modulo-2-2.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">ES</a></div>
+<a class="ARCKHÉ-skip" href="#conteudo">Saltar al contenido</a>
 <!-- ================= NAV (erro #13) ================= -->
 <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -143,7 +143,7 @@
 <span class="font-bold text-lg hidden sm:inline">cccache</span>
 </a>
 <span aria-hidden="true" class="text-neutral-600">|</span>
-<a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://ARCKHê AI" rel="noopener" target="_blank">ARCKHê AI</a>
+<a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://ARCKHÉ AI" rel="noopener" target="_blank">ARCKHÉ AI</a>
 </div>
 <div class="flex items-center space-x-1 sm:space-x-2">
 <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1/index.html">
@@ -155,54 +155,54 @@
 <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3/index.html">
 <span class="sm:hidden">T3</span><span class="hidden sm:inline">Buenas prêÂ¡cticas</span>
 </a>
-<button class="hidden md:inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors text-sm" data-ARCKHê-journey-open="" type="button">
+<button class="hidden md:inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors text-sm" data-ARCKHÉ-journey-open="" type="button">
 <span aria-hidden="true">ê¢âÂ·</span><span>Mi recorrido</span>
-<span class="ARCKHê-journey-badge hidden" data-count="0" data-ARCKHê-journey-badge=""></span>
+<span class="ARCKHÉ-journey-badge hidden" data-count="0" data-ARCKHÉ-journey-badge=""></span>
 </button>
 <div class="nav-appearance-wrap">
-<button aria-expanded="false" aria-haspopup="true" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors text-sm" data-ARCKHê-appearance-toggle="[data-ARCKHê-appearance]" type="button">
+<button aria-expanded="false" aria-haspopup="true" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors text-sm" data-ARCKHÉ-appearance-toggle="[data-ARCKHÉ-appearance]" type="button">
 <span aria-hidden="true">ê¢ââ</span><span class="hidden sm:inline">Apariencia</span>
 </button>
-<div aria-label="Apariencia y lectura" class="ARCKHê-appearance-pop" data-ARCKHê-appearance="" role="group">
-<p class="ARCKHê-seg-label">Tema</p>
-<div class="ARCKHê-segment">
-<button data-ARCKHê-set-theme="ARCKHê-dark" type="button">Oscuro</button>
-<button data-ARCKHê-set-theme="claro" type="button">Claro</button>
-<button data-ARCKHê-set-theme="sepia" type="button">Sepia</button>
-<button data-ARCKHê-set-theme="foco" type="button">Enfoque</button>
-<button data-ARCKHê-set-theme="contraste" type="button">Alto contraste</button>
+<div aria-label="Apariencia y lectura" class="ARCKHÉ-appearance-pop" data-ARCKHÉ-appearance="" role="group">
+<p class="ARCKHÉ-seg-label">Tema</p>
+<div class="ARCKHÉ-segment">
+<button data-ARCKHÉ-set-theme="ARCKHÉ-dark" type="button">Oscuro</button>
+<button data-ARCKHÉ-set-theme="claro" type="button">Claro</button>
+<button data-ARCKHÉ-set-theme="sepia" type="button">Sepia</button>
+<button data-ARCKHÉ-set-theme="foco" type="button">Enfoque</button>
+<button data-ARCKHÉ-set-theme="contraste" type="button">Alto contraste</button>
 </div>
-<p class="ARCKHê-seg-label">Fuente</p>
-<div class="ARCKHê-segment">
-<button data-ARCKHê-set-font="inter" type="button">Inter</button>
-<button data-ARCKHê-set-font="system" type="button">Sistema</button>
-<button data-ARCKHê-set-font="leitura" type="button">Lectura</button>
+<p class="ARCKHÉ-seg-label">Fuente</p>
+<div class="ARCKHÉ-segment">
+<button data-ARCKHÉ-set-font="inter" type="button">Inter</button>
+<button data-ARCKHÉ-set-font="system" type="button">Sistema</button>
+<button data-ARCKHÉ-set-font="leitura" type="button">Lectura</button>
 </div>
-<p class="ARCKHê-seg-label">TamaêÂ±o</p>
-<div class="ARCKHê-segment">
-<button data-ARCKHê-set-fontscale="100" type="button">A</button>
-<button data-ARCKHê-set-fontscale="112" type="button">A+</button>
-<button data-ARCKHê-set-fontscale="125" type="button">A++</button>
+<p class="ARCKHÉ-seg-label">TamaêÂ±o</p>
+<div class="ARCKHÉ-segment">
+<button data-ARCKHÉ-set-fontscale="100" type="button">A</button>
+<button data-ARCKHÉ-set-fontscale="112" type="button">A+</button>
+<button data-ARCKHÉ-set-fontscale="125" type="button">A++</button>
 </div>
-<p class="ARCKHê-seg-label">Ancho de lêÂ­nea</p>
-<div class="ARCKHê-segment">
-<button data-ARCKHê-set-linewidth="60" type="button">Estrecho</button>
-<button data-ARCKHê-set-linewidth="68" type="button">Medio</button>
-<button data-ARCKHê-set-linewidth="75" type="button">Ancho</button>
+<p class="ARCKHÉ-seg-label">Ancho de lêÂ­nea</p>
+<div class="ARCKHÉ-segment">
+<button data-ARCKHÉ-set-linewidth="60" type="button">Estrecho</button>
+<button data-ARCKHÉ-set-linewidth="68" type="button">Medio</button>
+<button data-ARCKHÉ-set-linewidth="75" type="button">Ancho</button>
 </div>
-<p class="ARCKHê-seg-label">Interlineado</p>
-<div class="ARCKHê-segment">
-<button data-ARCKHê-set-leading="1.45" type="button">Compacto</button>
-<button data-ARCKHê-set-leading="1.7" type="button">CêÂ³modo</button>
+<p class="ARCKHÉ-seg-label">Interlineado</p>
+<div class="ARCKHÉ-segment">
+<button data-ARCKHÉ-set-leading="1.45" type="button">Compacto</button>
+<button data-ARCKHÉ-set-leading="1.7" type="button">CêÂ³modo</button>
 </div>
-<p class="ARCKHê-seg-label">Acento</p>
-<div aria-label="Color de acento" class="ARCKHê-accent-grid" role="group">
-<button aria-label="Esmeralda" data-ARCKHê-set-accent="emerald" type="button"></button>
-<button aria-label="Azul" data-ARCKHê-set-accent="blue" type="button"></button>
-<button aria-label="Morado" data-ARCKHê-set-accent="purple" type="button"></button>
-<button aria-label="êÂmbar" data-ARCKHê-set-accent="amber" type="button"></button>
-<button aria-label="Turquesa" data-ARCKHê-set-accent="teal" type="button"></button>
-<button aria-label="Rosa" data-ARCKHê-set-accent="rose" type="button"></button>
+<p class="ARCKHÉ-seg-label">Acento</p>
+<div aria-label="Color de acento" class="ARCKHÉ-accent-grid" role="group">
+<button aria-label="Esmeralda" data-ARCKHÉ-set-accent="emerald" type="button"></button>
+<button aria-label="Azul" data-ARCKHÉ-set-accent="blue" type="button"></button>
+<button aria-label="Morado" data-ARCKHÉ-set-accent="purple" type="button"></button>
+<button aria-label="êÂmbar" data-ARCKHÉ-set-accent="amber" type="button"></button>
+<button aria-label="Turquesa" data-ARCKHÉ-set-accent="teal" type="button"></button>
+<button aria-label="Rosa" data-ARCKHÉ-set-accent="rose" type="button"></button>
 </div>
 </div>
 </div>
@@ -244,11 +244,11 @@
 <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">TêÂ©cnico</div><div class="text-xs text-neutral-400">Nivel</div></div>
 <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">PrêÂ¡ctica</div><div class="text-xs text-neutral-400">Tipo</div></div>
 </div>
-<div aria-label="Progreso del mêÂ³dulo 2.2" class="ARCKHê-meter mt-6 max-w-sm" data-ARCKHê-meter="modulo-2-2">
-<div class="ARCKHê-bar"><div class="ARCKHê-bar__fill" data-ARCKHê-meter-fill=""></div></div>
+<div aria-label="Progreso del mêÂ³dulo 2.2" class="ARCKHÉ-meter mt-6 max-w-sm" data-ARCKHÉ-meter="modulo-2-2">
+<div class="ARCKHÉ-bar"><div class="ARCKHÉ-bar__fill" data-ARCKHÉ-meter-fill=""></div></div>
 <div class="leading-tight">
-<span class="text-blue-400 font-bold" data-ARCKHê-meter-pct="">0%</span>
-<span class="text-xs text-neutral-400 ml-1" data-ARCKHê-meter-frac="">0 de 6</span>
+<span class="text-blue-400 font-bold" data-ARCKHÉ-meter-pct="">0%</span>
+<span class="text-xs text-neutral-400 ml-1" data-ARCKHÉ-meter-frac="">0 de 6</span>
 </div>
 </div>
 </div>
@@ -256,18 +256,18 @@
 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:grid lg:grid-cols-[1fr_240px] lg:gap-10" id="conteudo">
 <main>
 <!-- ================= TêâPICO 1 ================= -->
-<section aria-labelledby="m22-t1-h" class="mb-16" data-ARCKHê-topic="modulo-2-2#topico-1" id="topico-1">
+<section aria-labelledby="m22-t1-h" class="mb-16" data-ARCKHÉ-topic="modulo-2-2#topico-1" id="topico-1">
 <div class="flex items-start justify-between gap-4 mb-6">
 <div class="flex items-center space-x-4">
 <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl flex-shrink-0">1</span>
 <h2 class="text-2xl font-bold" id="m22-t1-h">ê°Å¸ÂÂ·ê¯Â¸Â Dos sentidos de "skill"</h2>
 </div>
-<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm flex-shrink-0" data-ARCKHê-doubt-toggle="" title="Marcar duda en este tema" type="button">
+<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm flex-shrink-0" data-ARCKHÉ-doubt-toggle="" title="Marcar duda en este tema" type="button">
 <span aria-hidden="true">?</span><span class="hidden sm:inline">Tengo una duda</span>
 </button>
 </div>
-<div class="ARCKHê-prose text-neutral-300 mb-6" style="margin-inline:0">
-<p data-ARCKHê-block="m2-2-t1-p1">
+<div class="ARCKHÉ-prose text-neutral-300 mb-6" style="margin-inline:0">
+<p data-ARCKHÉ-block="m2-2-t1-p1">
             La palabra êÂ«skillêÂ» tiene <strong class="text-blue-400">dos sentidos</strong> que cuestan cosas diferentes.
             (a) La <strong class="text-blue-400">descripciêÂ³n</strong> de la skill ê¢â¬â la lêÂ­nea corta que aparece en la lista de
             skills ê¢â¬â queda <strong class="text-blue-400">siempre en el prefijo estable</strong>. (b) O
@@ -303,25 +303,25 @@
 </div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center justify-start gap-2 px-4 py-2 rounded-lg bg-blue-500/20 border border-blue-500/30 text-blue-400 hover:bg-blue-500/30 transition-colors" data-ARCKHê-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHê-ico-todo">ê¢ââ¹</span><span aria-hidden="true" class="ARCKHê-ico-done">ê¢âÂ</span>
-<span class="ARCKHê-label-todo">Marcar como leêÂ­do</span><span class="ARCKHê-label-done">LeêÂ­do ê¢Åâ</span>
+<button aria-pressed="false" class="inline-flex items-center justify-start gap-2 px-4 py-2 rounded-lg bg-blue-500/20 border border-blue-500/30 text-blue-400 hover:bg-blue-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">ê¢ââ¹</span><span aria-hidden="true" class="ARCKHÉ-ico-done">ê¢âÂ</span>
+<span class="ARCKHÉ-label-todo">Marcar como leêÂ­do</span><span class="ARCKHÉ-label-done">LeêÂ­do ê¢Åâ</span>
 </button>
 </div>
 </section>
 <!-- ================= TêâPICO 2 ================= -->
-<section aria-labelledby="m22-t2-h" class="mb-16" data-ARCKHê-topic="modulo-2-2#topico-2" id="topico-2">
+<section aria-labelledby="m22-t2-h" class="mb-16" data-ARCKHÉ-topic="modulo-2-2#topico-2" id="topico-2">
 <div class="flex items-start justify-between gap-4 mb-6">
 <div class="flex items-center space-x-4">
 <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl flex-shrink-0">2</span>
 <h2 class="text-2xl font-bold" id="m22-t2-h">ê¢Å¾â¢ Skill en medio NO reinicia el cachêÂ©</h2>
 </div>
-<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm flex-shrink-0" data-ARCKHê-doubt-toggle="" title="Marcar duda en este tema" type="button">
+<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm flex-shrink-0" data-ARCKHÉ-doubt-toggle="" title="Marcar duda en este tema" type="button">
 <span aria-hidden="true">?</span><span class="hidden sm:inline">Tengo una duda</span>
 </button>
 </div>
-<div class="ARCKHê-prose text-neutral-300 mb-6" style="margin-inline:0">
-<p data-ARCKHê-block="m2-2-t2-p1">
+<div class="ARCKHÉ-prose text-neutral-300 mb-6" style="margin-inline:0">
+<p data-ARCKHÉ-block="m2-2-t2-p1">
             Cuando se invoca una skill en medio de la conversaciêÂ³n, su contenido se incorpora
             <strong class="text-blue-400">adjuntado al FINAL</strong> del historial ê¢â¬â <strong class="text-blue-400">no en la
             posiciêÂ³n 0</strong>. Todo lo anterior sigue siendo vêÂ¡lido y se lee a bajo costo; solo se guarda el bloque nuevo de la skill
@@ -376,25 +376,25 @@
 </div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center justify-start gap-2 px-4 py-2 rounded-lg bg-blue-500/20 border border-blue-500/30 text-blue-400 hover:bg-blue-500/30 transition-colors" data-ARCKHê-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHê-ico-todo">ê¢ââ¹</span><span aria-hidden="true" class="ARCKHê-ico-done">ê¢âÂ</span>
-<span class="ARCKHê-label-todo">Marcar como leêÂ­do</span><span class="ARCKHê-label-done">LeêÂ­do ê¢Åâ</span>
+<button aria-pressed="false" class="inline-flex items-center justify-start gap-2 px-4 py-2 rounded-lg bg-blue-500/20 border border-blue-500/30 text-blue-400 hover:bg-blue-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">ê¢ââ¹</span><span aria-hidden="true" class="ARCKHÉ-ico-done">ê¢âÂ</span>
+<span class="ARCKHÉ-label-todo">Marcar como leêÂ­do</span><span class="ARCKHÉ-label-done">LeêÂ­do ê¢Åâ</span>
 </button>
 </div>
 </section>
 <!-- ================= TêâPICO 3 ================= -->
-<section aria-labelledby="m22-t3-h" class="mb-16" data-ARCKHê-topic="modulo-2-2#topico-3" id="topico-3">
+<section aria-labelledby="m22-t3-h" class="mb-16" data-ARCKHÉ-topic="modulo-2-2#topico-3" id="topico-3">
 <div class="flex items-start justify-between gap-4 mb-6">
 <div class="flex items-center space-x-4">
 <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl flex-shrink-0">3</span>
 <h2 class="text-2xl font-bold" id="m22-t3-h">ê°Å¸âÂ¥ Romper la lista de tools = posiciêÂ³n 0</h2>
 </div>
-<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm flex-shrink-0" data-ARCKHê-doubt-toggle="" title="Marcar duda en este tema" type="button">
+<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm flex-shrink-0" data-ARCKHÉ-doubt-toggle="" title="Marcar duda en este tema" type="button">
 <span aria-hidden="true">?</span><span class="hidden sm:inline">Tengo una duda</span>
 </button>
 </div>
-<div class="ARCKHê-prose text-neutral-300 mb-6" style="margin-inline:0">
-<p data-ARCKHê-block="m2-2-t3-p1">
+<div class="ARCKHÉ-prose text-neutral-300 mb-6" style="margin-inline:0">
+<p data-ARCKHÉ-block="m2-2-t3-p1">
             Las herramientas se renderizan en la <strong class="text-blue-400">posiciêÂ³n 0</strong> ê¢â¬â antes de system y del historial. Por eso, cambiar la lista <code class="font-mono text-sm">tools</code>
 <strong class="text-blue-400">invalida TODO</strong>: como la coincidencia del prefijo empieza desde el primer byte,
             cualquier cambio en el bloque de herramientas invalida todo el prefijo a partir de ahêÂ­.
@@ -422,25 +422,25 @@
 </div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center justify-start gap-2 px-4 py-2 rounded-lg bg-blue-500/20 border border-blue-500/30 text-blue-400 hover:bg-blue-500/30 transition-colors" data-ARCKHê-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHê-ico-todo">ê¢ââ¹</span><span aria-hidden="true" class="ARCKHê-ico-done">ê¢âÂ</span>
-<span class="ARCKHê-label-todo">Marcar como leêÂ­do</span><span class="ARCKHê-label-done">LeêÂ­do ê¢Åâ</span>
+<button aria-pressed="false" class="inline-flex items-center justify-start gap-2 px-4 py-2 rounded-lg bg-blue-500/20 border border-blue-500/30 text-blue-400 hover:bg-blue-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">ê¢ââ¹</span><span aria-hidden="true" class="ARCKHÉ-ico-done">ê¢âÂ</span>
+<span class="ARCKHÉ-label-todo">Marcar como leêÂ­do</span><span class="ARCKHÉ-label-done">LeêÂ­do ê¢Åâ</span>
 </button>
 </div>
 </section>
 <!-- ================= TêâPICO 4 ================= -->
-<section aria-labelledby="m22-t4-h" class="mb-16" data-ARCKHê-topic="modulo-2-2#topico-4" id="topico-4">
+<section aria-labelledby="m22-t4-h" class="mb-16" data-ARCKHÉ-topic="modulo-2-2#topico-4" id="topico-4">
 <div class="flex items-start justify-between gap-4 mb-6">
 <div class="flex items-center space-x-4">
 <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl flex-shrink-0">4</span>
 <h2 class="text-2xl font-bold" id="m22-t4-h">ê°Å¸âÂ¨ Ejemplos de ruptura</h2>
 </div>
-<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm flex-shrink-0" data-ARCKHê-doubt-toggle="" title="Marcar duda en este tema" type="button">
+<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm flex-shrink-0" data-ARCKHÉ-doubt-toggle="" title="Marcar duda en este tema" type="button">
 <span aria-hidden="true">?</span><span class="hidden sm:inline">Tengo una duda</span>
 </button>
 </div>
-<div class="ARCKHê-prose text-neutral-300 mb-6" style="margin-inline:0">
-<p data-ARCKHê-block="m2-2-t4-p1">
+<div class="ARCKHÉ-prose text-neutral-300 mb-6" style="margin-inline:0">
+<p data-ARCKHÉ-block="m2-2-t4-p1">
             Cuatro formas clêÂ¡sicas de romper la posiciêÂ³n 0 sin darse cuenta. Todas modifican la lista
             <code class="font-mono text-sm">tools</code> ê¢â¬â a propêÂ³sito o por accidente.
           </p>
@@ -490,25 +490,25 @@
 </div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center justify-start gap-2 px-4 py-2 rounded-lg bg-blue-500/20 border border-blue-500/30 text-blue-400 hover:bg-blue-500/30 transition-colors" data-ARCKHê-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHê-ico-todo">ê¢ââ¹</span><span aria-hidden="true" class="ARCKHê-ico-done">ê¢âÂ</span>
-<span class="ARCKHê-label-todo">Marcar como leêÂ­do</span><span class="ARCKHê-label-done">LeêÂ­do ê¢Åâ</span>
+<button aria-pressed="false" class="inline-flex items-center justify-start gap-2 px-4 py-2 rounded-lg bg-blue-500/20 border border-blue-500/30 text-blue-400 hover:bg-blue-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">ê¢ââ¹</span><span aria-hidden="true" class="ARCKHÉ-ico-done">ê¢âÂ</span>
+<span class="ARCKHÉ-label-todo">Marcar como leêÂ­do</span><span class="ARCKHÉ-label-done">LeêÂ­do ê¢Åâ</span>
 </button>
 </div>
 </section>
 <!-- ================= TêâPICO 5 ================= -->
-<section aria-labelledby="m22-t5-h" class="mb-16" data-ARCKHê-topic="modulo-2-2#topico-5" id="topico-5">
+<section aria-labelledby="m22-t5-h" class="mb-16" data-ARCKHÉ-topic="modulo-2-2#topico-5" id="topico-5">
 <div class="flex items-start justify-between gap-4 mb-6">
 <div class="flex items-center space-x-4">
 <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl flex-shrink-0">5</span>
 <h2 class="text-2xl font-bold" id="m22-t5-h">ê°Å¸âÂ Tool Search se anexa a propêÂ³sito</h2>
 </div>
-<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm flex-shrink-0" data-ARCKHê-doubt-toggle="" title="Marcar duda en este tema" type="button">
+<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm flex-shrink-0" data-ARCKHÉ-doubt-toggle="" title="Marcar duda en este tema" type="button">
 <span aria-hidden="true">?</span><span class="hidden sm:inline">Tengo una duda</span>
 </button>
 </div>
-<div class="ARCKHê-prose text-neutral-300 mb-6" style="margin-inline:0">
-<p data-ARCKHê-block="m2-2-t5-p1">
+<div class="ARCKHÉ-prose text-neutral-300 mb-6" style="margin-inline:0">
+<p data-ARCKHÉ-block="m2-2-t5-p1">
             O <strong class="text-blue-400">Tool Search</strong> carga el schema de una herramienta
             <strong class="text-blue-400">adjuntando</strong> ê¢â¬â sin cambiar la lista <code class="font-mono text-sm">tools</code>.
             Esto se diseêÂ±êÂ³ justamente para <strong class="text-blue-400">NO rompas la cachêÂ©</strong>: descubrir una
@@ -549,25 +549,25 @@
 </div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center justify-start gap-2 px-4 py-2 rounded-lg bg-blue-500/20 border border-blue-500/30 text-blue-400 hover:bg-blue-500/30 transition-colors" data-ARCKHê-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHê-ico-todo">ê¢ââ¹</span><span aria-hidden="true" class="ARCKHê-ico-done">ê¢âÂ</span>
-<span class="ARCKHê-label-todo">Marcar como leêÂ­do</span><span class="ARCKHê-label-done">LeêÂ­do ê¢Åâ</span>
+<button aria-pressed="false" class="inline-flex items-center justify-start gap-2 px-4 py-2 rounded-lg bg-blue-500/20 border border-blue-500/30 text-blue-400 hover:bg-blue-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">ê¢ââ¹</span><span aria-hidden="true" class="ARCKHÉ-ico-done">ê¢âÂ</span>
+<span class="ARCKHÉ-label-todo">Marcar como leêÂ­do</span><span class="ARCKHÉ-label-done">LeêÂ­do ê¢Åâ</span>
 </button>
 </div>
 </section>
 <!-- ================= TêâPICO 6 ================= -->
-<section aria-labelledby="m22-t6-h" class="mb-16" data-ARCKHê-topic="modulo-2-2#topico-6" id="topico-6">
+<section aria-labelledby="m22-t6-h" class="mb-16" data-ARCKHÉ-topic="modulo-2-2#topico-6" id="topico-6">
 <div class="flex items-start justify-between gap-4 mb-6">
 <div class="flex items-center space-x-4">
 <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl flex-shrink-0">6</span>
 <h2 class="text-2xl font-bold" id="m22-t6-h">ê°Å¸âÂ Regla prêÂ¡ctica</h2>
 </div>
-<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm flex-shrink-0" data-ARCKHê-doubt-toggle="" title="Marcar duda en este tema" type="button">
+<button aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm flex-shrink-0" data-ARCKHÉ-doubt-toggle="" title="Marcar duda en este tema" type="button">
 <span aria-hidden="true">?</span><span class="hidden sm:inline">Tengo una duda</span>
 </button>
 </div>
-<div class="ARCKHê-prose text-neutral-300 mb-6" style="margin-inline:0">
-<p data-ARCKHê-block="m2-2-t6-p1">
+<div class="ARCKHÉ-prose text-neutral-300 mb-6" style="margin-inline:0">
+<p data-ARCKHÉ-block="m2-2-t6-p1">
             La frase que resuelve el 90% de las decisiones del dêÂ­a a dêÂ­a: <strong class="text-blue-400">contenido nuevo al FINAL =
             seguro</strong>. Cambiar la lista de <code class="font-mono text-sm">tools</code> o en el
             <strong class="text-blue-400">prompt de sistema</strong> = <strong class="text-blue-400">reinicio de la posiciêÂ³n 0</strong>.
@@ -631,9 +631,9 @@ onde `tools` êÂ© construêÂ­da a partir de um set ou dict e:
 </div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center justify-start gap-2 px-4 py-2 rounded-lg bg-blue-500/20 border border-blue-500/30 text-blue-400 hover:bg-blue-500/30 transition-colors" data-ARCKHê-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHê-ico-todo">ê¢ââ¹</span><span aria-hidden="true" class="ARCKHê-ico-done">ê¢âÂ</span>
-<span class="ARCKHê-label-todo">Marcar como leêÂ­do</span><span class="ARCKHê-label-done">LeêÂ­do ê¢Åâ</span>
+<button aria-pressed="false" class="inline-flex items-center justify-start gap-2 px-4 py-2 rounded-lg bg-blue-500/20 border border-blue-500/30 text-blue-400 hover:bg-blue-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">ê¢ââ¹</span><span aria-hidden="true" class="ARCKHÉ-ico-done">ê¢âÂ</span>
+<span class="ARCKHÉ-label-todo">Marcar como leêÂ­do</span><span class="ARCKHÉ-label-done">LeêÂ­do ê¢Åâ</span>
 </button>
 </div>
 </section>
@@ -661,15 +661,15 @@ onde `tools` êÂ© construêÂ­da a partir de um set ou dict e:
 </main>
 <!-- TOC sticky + scrollspy -->
 <aside class="hidden lg:block">
-<nav aria-label="êÂndice de la pêÂ¡gina" class="sticky top-24 self-start" data-ARCKHê-toc="">
-<p class="text-sm text-neutral-400 mb-2">SecciêÂ³n <span class="ARCKHê-toc-pos">1</span> de <span class="ARCKHê-toc-total">6</span></p>
+<nav aria-label="êÂndice de la pêÂ¡gina" class="sticky top-24 self-start" data-ARCKHÉ-toc="">
+<p class="text-sm text-neutral-400 mb-2">SecciêÂ³n <span class="ARCKHÉ-toc-pos">1</span> de <span class="ARCKHÉ-toc-total">6</span></p>
 <ul class="space-y-1 text-sm">
-<li><a class="ARCKHê-toc-link" href="#topico-1">1. Dos sentidos de "skill"</a></li>
-<li><a class="ARCKHê-toc-link" href="#topico-2">2. Una skill en medio no lo reinicia</a></li>
-<li><a class="ARCKHê-toc-link" href="#topico-3">3. Tools = posiciêÂ³n 0</a></li>
-<li><a class="ARCKHê-toc-link" href="#topico-4">4. Ejemplos de errores</a></li>
-<li><a class="ARCKHê-toc-link" href="#topico-5">5. Tool Search adjunta</a></li>
-<li><a class="ARCKHê-toc-link" href="#topico-6">6. Regla prêÂ¡ctica</a></li>
+<li><a class="ARCKHÉ-toc-link" href="#topico-1">1. Dos sentidos de "skill"</a></li>
+<li><a class="ARCKHÉ-toc-link" href="#topico-2">2. Una skill en medio no lo reinicia</a></li>
+<li><a class="ARCKHÉ-toc-link" href="#topico-3">3. Tools = posiciêÂ³n 0</a></li>
+<li><a class="ARCKHÉ-toc-link" href="#topico-4">4. Ejemplos de errores</a></li>
+<li><a class="ARCKHÉ-toc-link" href="#topico-5">5. Tool Search adjunta</a></li>
+<li><a class="ARCKHÉ-toc-link" href="#topico-6">6. Regla prêÂ¡ctica</a></li>
 </ul>
 </nav>
 </aside>
@@ -677,7 +677,7 @@ onde `tools` êÂ© construêÂ­da a partir de um set ou dict e:
 <!-- FOOTER -->
 <footer class="border-t border-dark-600 py-8">
 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-<p>cccache ê¢â¬â Prompt Caching en Claude Code êÂ· Curso <a class="text-sky-400 hover:text-sky-300" href="https://ARCKHê AI" rel="noopener" target="_blank">ARCKHê AI</a> êÂ· 2026</p>
+<p>cccache ê¢â¬â Prompt Caching en Claude Code êÂ· Curso <a class="text-sky-400 hover:text-sky-300" href="https://ARCKHÉ AI" rel="noopener" target="_blank">ARCKHÉ AI</a> êÂ· 2026</p>
 </div>
 </footer>
 <!-- SCRIPTS -->
@@ -696,7 +696,7 @@ onde `tools` êÂ© construêÂ­da a partir de um set ou dict e:
       try { var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'absolute'; ta.style.left = '-9999px'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); } catch (e) { }
     }
     document.addEventListener('DOMContentLoaded', function () {
-      if (window.ARCKHê && typeof ARCKHê.init === 'function') { ARCKHê.init(); }
+      if (window.ARCKHÉ && typeof ARCKHÉ.init === 'function') { ARCKHÉ.init(); }
     });
   </script>
 </body>
