@@ -5,9 +5,9 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <meta content="cccache" name="ARCKHÉ-course"/>
-<title>cccache ê¢â¬â Prompt Caching no Claude Code | ARCKHÉ AI</title>
+<title>cccache — Prompt Caching no Claude Code | ARCKHÉ AI</title>
 <!-- ============================================================
-       1) ANTI-FOUC ê¢â¬â script BLOQUEANTE, PRIMEIRO no <head>, ACIMA do Tailwind.
+       1) ANTI-FOUC — script BLOQUEANTE, PRIMEIRO no <head>, ACIMA do Tailwind.
        Aplica .dark + data-theme + prefs de leitura ANTES do 1o paint.
        try/catch total: qualquer erro => default dark (marca preservada).
        ============================================================ -->
@@ -28,47 +28,47 @@
       } catch (e) { document.documentElement.classList.add('dark'); }
     })();
   </script>
-<!-- 2) MANIFESTO do curso (erro #28) ê¢â¬â DADO, colar IDENTICO no <head> de TODA pagina.
-        (course/tracks/modules/id/title/topics/href ê¢â¬â forma que o learn.js consome). -->
+<!-- 2) MANIFESTO do curso (erro #28) — DADO, colar IDENTICO no <head> de TODA pagina.
+        (course/tracks/modules/id/title/topics/href — forma que o learn.js consome). -->
 <script data-ARCKHÉ-manifest="" type="application/json">
 {
-  "course": { "id": "cccache", "title": "cccache ê¢â¬â Prompt Caching no Claude Code" },
+  "course": { "id": "cccache", "title": "cccache — Prompt Caching no Claude Code" },
   "tracks": [
     {
       "id": "trilha1", "title": "Fundamentos e termos",
       "modules": [
-        { "id": "modulo-1-1", "title": "O que êÂ© prompt caching", "href": "curso/trilha1/modulo-1-1.html",
+        { "id": "modulo-1-1", "title": "O que é prompt caching", "href": "https://linnoff88-dev.github.io/arckhe-cccache/1/modulo-1-1.html",
           "topics": ["topico-1","topico-2","topico-3","topico-4","topico-5","topico-6"] },
-        { "id": "modulo-1-2", "title": "Termos e economia", "href": "curso/trilha1/modulo-1-2.html",
+        { "id": "modulo-1-2", "title": "Termos e economia", "href": "https://linnoff88-dev.github.io/arckhe-cccache/1/modulo-1-2.html",
           "topics": ["topico-1","topico-2","topico-3","topico-4","topico-5","topico-6"] }
       ]
     },
     {
-      "id": "trilha2", "title": "TêÂ©cnico",
+      "id": "trilha2", "title": "Técnico",
       "modules": [
-        { "id": "modulo-2-1", "title": "O cache numa conversa", "href": "curso/trilha2/modulo-2-1.html",
+        { "id": "modulo-2-1", "title": "O cache numa conversa", "href": "https://linnoff88-dev.github.io/arckhe-cccache/2/modulo-2-1.html",
           "topics": ["topico-1","topico-2","topico-3","topico-4","topico-5","topico-6"] },
-        { "id": "modulo-2-2", "title": "Skills e ferramentas: anexar vs quebrar", "href": "curso/trilha2/modulo-2-2.html",
+        { "id": "modulo-2-2", "title": "Skills e ferramentas: anexar vs quebrar", "href": "https://linnoff88-dev.github.io/arckhe-cccache/2/modulo-2-2.html",
           "topics": ["topico-1","topico-2","topico-3","topico-4","topico-5","topico-6"] },
-        { "id": "modulo-2-3", "title": "InvalidaêÂ§êÂ£o a fundo", "href": "curso/trilha2/modulo-2-3.html",
+        { "id": "modulo-2-3", "title": "Invalidação a fundo", "href": "https://linnoff88-dev.github.io/arckhe-cccache/2/modulo-2-3.html",
           "topics": ["topico-1","topico-2","topico-3","topico-4","topico-5","topico-6"] }
       ]
     },
     {
-      "id": "trilha3", "title": "Boas prêÂ¡ticas avanêÂ§adas",
+      "id": "trilha3", "title": "Boas práticas avançadas",
       "modules": [
-        { "id": "modulo-3-1", "title": "Cache vs CompactaêÂ§êÂ£o", "href": "curso/trilha3/modulo-3-1.html",
+        { "id": "modulo-3-1", "title": "Cache vs Compactação", "href": "https://linnoff88-dev.github.io/arckhe-cccache/3/modulo-3-1.html",
           "topics": ["topico-1","topico-2","topico-3","topico-4","topico-5","topico-6"] },
-        { "id": "modulo-3-2", "title": "Arquitetura prêÂ³-cache e auditoria", "href": "curso/trilha3/modulo-3-2.html",
+        { "id": "modulo-3-2", "title": "Arquitetura pró-cache e auditoria", "href": "https://linnoff88-dev.github.io/arckhe-cccache/3/modulo-3-2.html",
           "topics": ["topico-1","topico-2","topico-3","topico-4","topico-5","topico-6"] },
-        { "id": "modulo-3-3", "title": "Prompts prontos (copy-run)", "href": "curso/trilha3/modulo-3-3.html",
+        { "id": "modulo-3-3", "title": "Prompts prontos (copy-run)", "href": "https://linnoff88-dev.github.io/arckhe-cccache/3/modulo-3-3.html",
           "topics": ["topico-1","topico-2","topico-3","topico-4","topico-5","topico-6"] }
       ]
     }
   ]
 }
   </script>
-<!-- 3) Tailwind via CDN (unico externo ê¢â¬â offline-first no resto) -->
+<!-- 3) Tailwind via CDN (unico externo — offline-first no resto) -->
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
     tailwind.config = {
@@ -76,7 +76,7 @@
       theme: {
         extend: {
           colors: {
-            primary: '#FACC15',
+            primary: '#6C67BD',
             dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' }
           }
         }
@@ -103,7 +103,7 @@
     html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
     html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
 
-    /* ------ Light mode ê¢â¬â cores de acento das 3 trilhas + amber do curso ------ */
+    /* ------ Light mode — cores de acento das 3 trilhas + amber do curso ------ */
     /* T1 Emerald */
     html:not(.dark) .text-emerald-400 { color: #059669; }
     html:not(.dark) .bg-emerald-500\/20 { background-color: rgba(5, 150, 105, 0.12); }
@@ -131,33 +131,33 @@
     html:not(.dark) .hover\:text-purple-400:hover { color: #7c3aed; }
     html:not(.dark) .group:hover .group-hover\:text-purple-400 { color: #7c3aed; }
     html:not(.dark) .hover\:border-purple-500\/30:hover { border-color: rgba(124, 58, 237, 0.25); }
-    /* Amber (tema do curso) ê¢â¬â texto de acento cai para amber-700 no claro (#23) */
+    /* Amber (tema do curso) — texto de acento cai para amber-700 no claro (#23) */
     html:not(.dark) .text-amber-400 { color: #b45309; }
     html:not(.dark) .bg-amber-500\/20 { background-color: rgba(217, 119, 6, 0.14); }
     html:not(.dark) .bg-amber-500\/10 { background-color: rgba(217, 119, 6, 0.08); }
     html:not(.dark) .border-amber-500\/30 { border-color: rgba(217, 119, 6, 0.28); }
 
-    /* ------ Light mode ê¢â¬â remove gradientes + cores especiais ------ */
+    /* ------ Light mode — remove gradientes + cores especiais ------ */
     html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-    html:not(.dark) .text-primary { color: #a16207; }
+    html:not(.dark) .text-primary { color: #6C67BD; }
     html:not(.dark) .bg-primary\/10 { background-color: rgba(161, 98, 7, 0.08); }
     html:not(.dark) .border-primary\/40 { border-color: rgba(161, 98, 7, 0.25); }
-    html:not(.dark) .text-sky-400 { color: #0369a1; }
-    html:not(.dark) .text-yellow-400 { color: #a16207; }
-    html:not(.dark) .hover\:text-sky-300:hover { color: #0284c7; }
-    html:not(.dark) .hover\:text-yellow-300:hover { color: #854d0e; }
+    html:not(.dark) .text-sky-400 { color: #697B93; }
+    html:not(.dark) .text-yellow-400 { color: #6C67BD; }
+    html:not(.dark) .hover\:text-sky-300:hover { color: #697B93; }
+    html:not(.dark) .hover\:text-yellow-300:hover { color: #6C67BD; }
 
-    /* ------ Light mode ê¢â¬â navbar ------ */
+    /* ------ Light mode — navbar ------ */
     html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255, 255, 255, 0.95); }
 
-    /* ------ Dark mode ê¢â¬â bordas e divisorias mais suaves ------ */
+    /* ------ Dark mode — bordas e divisorias mais suaves ------ */
     .dark .border-dark-600 { border-color: #374151; }
     .dark .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #374151; }
 
-    /* ------ Diagramas SVG ê¢â¬â suavizar neon fora do dark saturado ------ */
+    /* ------ Diagramas SVG — suavizar neon fora do dark saturado ------ */
     html:not(.dark) svg[role="img"] { filter: saturate(0.82) brightness(0.96); }
 
-    /* ------ Hero SVG ê¢â¬â pulso dos "reads" (so sem reduced-motion) ------ */
+    /* ------ Hero SVG — pulso dos "reads" (so sem reduced-motion) ------ */
     @keyframes ccp-pulse { 0%, 100% { opacity: .5 } 50% { opacity: 1 } }
     @media (prefers-reduced-motion: no-preference) {
       .ccp-a { animation: ccp-pulse 2.6s ease-in-out infinite; }
@@ -173,16 +173,16 @@
 <link href="assets/learn.css" rel="stylesheet"/>
 <link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-cccache//"/><link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-cccache/en//"/><link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-cccache/es//"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="./" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">PT</a><a href="en/" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="es/" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
-<a class="ARCKHÉ-skip" href="#conteudo">Pular para o conteêÂºdo</a>
-<!-- ================= NAVIGATION (erro #13 ê¢â¬â completo) ================= -->
+<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="./" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">PT</a><a href="en/" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="es/" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
+<a class="ARCKHÉ-skip" href="#conteudo">Pular para o conteúdo</a>
+<!-- ================= NAVIGATION (erro #13 — completo) ================= -->
 <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 <div class="flex justify-between items-center h-14">
 <!-- Logo + ARCKHÉ AI -->
 <div class="flex items-center space-x-3 sm:space-x-4">
 <a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="index.html">
-<span aria-hidden="true" class="text-2xl">ê°Å¸Â§Â </span>
+<span aria-hidden="true" class="text-2xl">🧠</span>
 <span class="font-bold text-lg hidden sm:inline">cccache</span>
 </a>
 <span aria-hidden="true" class="text-neutral-600">|</span>
@@ -190,33 +190,33 @@
 </div>
 <!-- Trilhas + controles v2 + theme toggle -->
 <div class="flex items-center space-x-1 sm:space-x-2">
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="curso/trilha1/index.html">
+<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="https://linnoff88-dev.github.io/arckhe-cccache/1/index.html">
 <span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span>
 </a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="curso/trilha2/index.html">
-<span class="sm:hidden">T2</span><span class="hidden sm:inline">TêÂ©cnico</span>
+<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="https://linnoff88-dev.github.io/arckhe-cccache/2/index.html">
+<span class="sm:hidden">T2</span><span class="hidden sm:inline">Técnico</span>
 </a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="curso/trilha3/index.html">
-<span class="sm:hidden">T3</span><span class="hidden sm:inline">Boas prêÂ¡ticas</span>
+<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="https://linnoff88-dev.github.io/arckhe-cccache/3/index.html">
+<span class="sm:hidden">T3</span><span class="hidden sm:inline">Boas práticas</span>
 </a>
 <!-- Minha jornada -->
 <button class="hidden md:inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors text-sm" data-ARCKHÉ-journey-open="" type="button">
-<span aria-hidden="true">ê¢âÂ·</span>
+<span aria-hidden="true">◷</span>
 <span>Minha jornada</span>
 <span class="ARCKHÉ-journey-badge hidden" data-count="0" data-ARCKHÉ-journey-badge=""></span>
 </button>
 <!-- Seletor de aparencia -->
 <div class="nav-appearance-wrap">
 <button aria-expanded="false" aria-haspopup="true" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors text-sm" data-ARCKHÉ-appearance-toggle="[data-ARCKHÉ-appearance]" type="button">
-<span aria-hidden="true">ê¢ââ</span>
-<span class="hidden sm:inline">AparêÂªncia</span>
+<span aria-hidden="true">◑</span>
+<span class="hidden sm:inline">Aparência</span>
 </button>
-<div aria-label="AparêÂªncia e leitura" class="ARCKHÉ-appearance-pop" data-ARCKHÉ-appearance="" role="group">
+<div aria-label="Aparência e leitura" class="ARCKHÉ-appearance-pop" data-ARCKHÉ-appearance="" role="group">
 <p class="ARCKHÉ-seg-label">Tema</p>
 <div class="ARCKHÉ-segment">
 <button data-ARCKHÉ-set-theme="ARCKHÉ-dark" type="button">Escuro</button>
 <button data-ARCKHÉ-set-theme="claro" type="button">Claro</button>
-<button data-ARCKHÉ-set-theme="sepia" type="button">SêÂ©pia</button>
+<button data-ARCKHÉ-set-theme="sepia" type="button">Sépia</button>
 <button data-ARCKHÉ-set-theme="foco" type="button">Foco</button>
 <button data-ARCKHÉ-set-theme="contraste" type="button">Alto contraste</button>
 </div>
@@ -235,20 +235,20 @@
 <p class="ARCKHÉ-seg-label">Largura da linha</p>
 <div class="ARCKHÉ-segment">
 <button data-ARCKHÉ-set-linewidth="60" type="button">Estreito</button>
-<button data-ARCKHÉ-set-linewidth="68" type="button">MêÂ©dio</button>
+<button data-ARCKHÉ-set-linewidth="68" type="button">Médio</button>
 <button data-ARCKHÉ-set-linewidth="75" type="button">Largo</button>
 </div>
 <p class="ARCKHÉ-seg-label">Entrelinha</p>
 <div class="ARCKHÉ-segment">
 <button data-ARCKHÉ-set-leading="1.45" type="button">Compacto</button>
-<button data-ARCKHÉ-set-leading="1.7" type="button">ConfortêÂ¡vel</button>
+<button data-ARCKHÉ-set-leading="1.7" type="button">Confortável</button>
 </div>
 <p class="ARCKHÉ-seg-label">Acento</p>
 <div aria-label="Cor de acento" class="ARCKHÉ-accent-grid" role="group">
 <button aria-label="Esmeralda" data-ARCKHÉ-set-accent="emerald" type="button"></button>
 <button aria-label="Azul" data-ARCKHÉ-set-accent="blue" type="button"></button>
 <button aria-label="Roxo" data-ARCKHÉ-set-accent="purple" type="button"></button>
-<button aria-label="êâmbar" data-ARCKHÉ-set-accent="amber" type="button"></button>
+<button aria-label="Âmbar" data-ARCKHÉ-set-accent="amber" type="button"></button>
 <button aria-label="Turquesa" data-ARCKHÉ-set-accent="teal" type="button"></button>
 <button aria-label="Rosa" data-ARCKHÉ-set-accent="rose" type="button"></button>
 </div>
@@ -272,80 +272,80 @@
 <header class="bg-gradient-to-br from-amber-900/30 via-dark-900 to-dark-900 border-b border-dark-600">
 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
 <span class="inline-block px-3 py-1 bg-amber-500/20 text-amber-400 text-xs font-semibold rounded-full mb-5">
-          CURSO ARCKHÉ êÂ· PROMPT CACHING
+          CURSO ARCKHÉ · PROMPT CACHING
         </span>
 <h1 class="text-4xl sm:text-5xl font-bold mb-4 leading-tight">
-          ê°Å¸Â§Â  cccache ê¢â¬â Prompt Caching no Claude Code
+          🧠 cccache — Prompt Caching no Claude Code
         </h1>
 <p class="text-lg text-neutral-300 max-w-3xl mb-8">
-          Entenda de verdade o cache que roda por baixo quando vocêÂª conversa com o Claude Code ê¢â¬â
+          Entenda de verdade o cache que roda por baixo quando você conversa com o Claude Code —
           o que reaproveita, o que quebra, e como pagar
           <strong class="text-amber-400">10% em vez de 100%</strong> pelo contexto.
         </p>
 <!-- Hero SVG futurista: reaproveitamento de prefixo (amber) + reads baratos (ciano) -->
 <div class="rounded-2xl border border-amber-500/30 bg-dark-900/40 p-3 sm:p-5 mb-8 overflow-hidden">
-<svg aria-label="O prefixo estêÂ¡vel (ferramentas, sistema e histêÂ³rico) êÂ© processado uma vez e guardado no cache; a cada novo turno o Claude Code relêÂª esse prefixo do cache por cerca de um dêÂ©cimo do preêÂ§o e grava sêÂ³ a parte nova." class="w-full h-auto" role="img" viewbox="0 0 1000 300">
+<svg aria-label="O prefixo estável (ferramentas, sistema e histórico) é processado uma vez e guardado no cache; a cada novo turno o Claude Code relê esse prefixo do cache por cerca de um décimo do preço e grava só a parte nova." class="w-full h-auto" role="img" viewbox="0 0 1000 300">
 <defs>
 <lineargradient id="ccp-grad" x1="0" x2="1" y1="0" y2="1">
-<stop offset="0" stop-color="#fbbf24"></stop><stop offset="1" stop-color="#f59e0b"></stop>
+<stop offset="0" stop-color="#AA85B1"></stop><stop offset="1" stop-color="#6C67BD"></stop>
 </lineargradient>
 <filter height="180%" id="ccp-glow" width="180%" x="-40%" y="-40%">
 <fegaussianblur result="b" stddeviation="1.8"></fegaussianblur>
 <femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge>
 </filter>
 <pattern height="32" id="ccp-grid" patternunits="userSpaceOnUse" width="32">
-<circle cx="1.3" cy="1.3" fill="#f59e0b" opacity="0.12" r="1.3"></circle>
+<circle cx="1.3" cy="1.3" fill="#6C67BD" opacity="0.12" r="1.3"></circle>
 </pattern>
 <marker id="ccp-ah" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5">
-<path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#fbbf24"></path>
+<path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#AA85B1"></path>
 </marker>
 <marker id="ccp-ahc" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5">
-<path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#38bdf8"></path>
+<path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#697B93"></path>
 </marker>
 </defs>
 <rect fill="url(#ccp-grid)" height="300" width="1000" x="0" y="0"></rect>
 <!-- Prefixo estavel: tools -> system -> messages (ordem de montagem) -->
-<text fill="#fcd9a0" font-family="Inter,sans-serif" font-size="13" font-weight="600" x="40" y="40">Prefixo estêÂ¡vel (tools ê¢â â system ê¢â â histêÂ³rico)</text>
+<text fill="#fcd9a0" font-family="Inter,sans-serif" font-size="13" font-weight="600" x="40" y="40">Prefixo estável (tools → system → histórico)</text>
 <g font-family="Inter,sans-serif" font-size="13" font-weight="600">
-<rect fill="#1f1604" height="40" rx="10" stroke="#fbbf24" stroke-width="2" width="210" x="40" y="56"></rect>
-<text fill="#fbbf24" text-anchor="middle" x="145" y="81">tools</text>
-<rect fill="#1f1604" height="40" rx="10" stroke="#fbbf24" stroke-width="2" width="210" x="40" y="104"></rect>
-<text fill="#fbbf24" text-anchor="middle" x="145" y="129">system</text>
-<rect fill="#1f1604" height="40" rx="10" stroke="#fbbf24" stroke-width="2" width="210" x="40" y="152"></rect>
-<text fill="#fbbf24" text-anchor="middle" x="145" y="177">histêÂ³rico</text>
+<rect fill="#1f1604" height="40" rx="10" stroke="#AA85B1" stroke-width="2" width="210" x="40" y="56"></rect>
+<text fill="#AA85B1" text-anchor="middle" x="145" y="81">tools</text>
+<rect fill="#1f1604" height="40" rx="10" stroke="#AA85B1" stroke-width="2" width="210" x="40" y="104"></rect>
+<text fill="#AA85B1" text-anchor="middle" x="145" y="129">system</text>
+<rect fill="#1f1604" height="40" rx="10" stroke="#AA85B1" stroke-width="2" width="210" x="40" y="152"></rect>
+<text fill="#AA85B1" text-anchor="middle" x="145" y="177">histórico</text>
 </g>
 <!-- Seta grava (1a vez) para o cache -->
-<path d="M250,124 L392,124" fill="none" marker-end="url(#ccp-ah)" opacity="0.7" stroke="#fbbf24" stroke-width="2"></path>
-<text fill="#fcd9a0" font-family="Inter,sans-serif" font-size="11.5" text-anchor="middle" x="320" y="114">grava 1êâ</text>
+<path d="M250,124 L392,124" fill="none" marker-end="url(#ccp-ah)" opacity="0.7" stroke="#AA85B1" stroke-width="2"></path>
+<text fill="#fcd9a0" font-family="Inter,sans-serif" font-size="11.5" text-anchor="middle" x="320" y="114">grava 1×</text>
 <!-- Cache (caixa-foco com glow) -->
 <g filter="url(#ccp-glow)">
 <rect fill="#1f1604" height="80" rx="16" stroke="url(#ccp-grad)" stroke-width="2.5" width="168" x="396" y="84"></rect>
 </g>
-<text fill="#fbbf24" font-family="Inter,sans-serif" font-size="20" font-weight="700" text-anchor="middle" x="480" y="120">CACHE</text>
+<text fill="#AA85B1" font-family="Inter,sans-serif" font-size="20" font-weight="700" text-anchor="middle" x="480" y="120">CACHE</text>
 <text fill="#fcd9a0" font-family="Inter,sans-serif" font-size="12" text-anchor="middle" x="480" y="142">prefixo processado</text>
 <!-- Reads baratos por turno (ciano, pulsando) -->
-<g fill="none" opacity="0.55" stroke="#38bdf8" stroke-width="2">
+<g fill="none" opacity="0.55" stroke="#697B93" stroke-width="2">
 <path class="ccp-a" d="M564,110 C680,110 700,58  800,58" marker-end="url(#ccp-ahc)"></path>
 <path class="ccp-a" d="M564,120 C680,120 700,112 800,112" marker-end="url(#ccp-ahc)"></path>
 <path class="ccp-a" d="M564,132 C680,132 700,166 800,166" marker-end="url(#ccp-ahc)"></path>
 <path class="ccp-a" d="M564,142 C680,142 700,220 800,220" marker-end="url(#ccp-ahc)"></path>
 </g>
 <g font-family="Inter,sans-serif" font-size="13" font-weight="600">
-<rect fill="#0e1b26" height="34" rx="9" stroke="#38bdf8" stroke-width="2" width="150" x="800" y="40"></rect><text fill="#bfe6ff" text-anchor="middle" x="875" y="62">turno 1 êÂ· lêÂª</text>
-<rect fill="#0e1b26" height="34" rx="9" stroke="#38bdf8" stroke-width="2" width="150" x="800" y="95"></rect><text fill="#bfe6ff" text-anchor="middle" x="875" y="117">turno 2 êÂ· lêÂª</text>
-<rect fill="#0e1b26" height="34" rx="9" stroke="#38bdf8" stroke-width="2" width="150" x="800" y="150"></rect><text fill="#bfe6ff" text-anchor="middle" x="875" y="172">turno 3 êÂ· lêÂª</text>
-<rect fill="#0e1b26" height="34" rx="9" stroke="#38bdf8" stroke-width="2" width="150" x="800" y="205"></rect><text fill="#bfe6ff" text-anchor="middle" x="875" y="227">turno N êÂ· lêÂª</text>
+<rect fill="#0e1b26" height="34" rx="9" stroke="#697B93" stroke-width="2" width="150" x="800" y="40"></rect><text fill="#bfe6ff" text-anchor="middle" x="875" y="62">turno 1 · lê</text>
+<rect fill="#0e1b26" height="34" rx="9" stroke="#697B93" stroke-width="2" width="150" x="800" y="95"></rect><text fill="#bfe6ff" text-anchor="middle" x="875" y="117">turno 2 · lê</text>
+<rect fill="#0e1b26" height="34" rx="9" stroke="#697B93" stroke-width="2" width="150" x="800" y="150"></rect><text fill="#bfe6ff" text-anchor="middle" x="875" y="172">turno 3 · lê</text>
+<rect fill="#0e1b26" height="34" rx="9" stroke="#697B93" stroke-width="2" width="150" x="800" y="205"></rect><text fill="#bfe6ff" text-anchor="middle" x="875" y="227">turno N · lê</text>
 </g>
-<text fill="#9ad6ff" font-family="Inter,sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="700" y="272">cada leitura ê¢â°Ë 0,1êâ do preêÂ§o de input</text>
+<text fill="#9ad6ff" font-family="Inter,sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="700" y="272">cada leitura ≈ 0,1× do preço de input</text>
 </svg>
 </div>
 <!-- CTA + Continuar de onde parei + medidor de curso -->
 <div class="flex flex-col sm:flex-row sm:items-center gap-4">
-<a class="inline-flex justify-center items-center px-6 py-3 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-semibold transition-colors" href="curso/trilha1/index.html">
-            ComeêÂ§ar pela Trilha 1 ê¢â â
+<a class="inline-flex justify-center items-center px-6 py-3 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-semibold transition-colors" href="https://linnoff88-dev.github.io/arckhe-cccache/1/index.html">
+            Começar pela Trilha 1 →
           </a>
 <button class="hidden justify-center items-center px-6 py-3 rounded-lg bg-dark-700 hover:bg-dark-600 text-neutral-200 font-semibold transition-colors" data-ARCKHÉ-resume="" id="continuar-btn" type="button">
-            ê¢ÂÂ± Continuar de onde parei
+            ⏱ Continuar de onde parei
           </button>
 <div aria-label="Progresso do curso" class="ARCKHÉ-meter sm:ml-auto w-full sm:w-72" data-ARCKHÉ-meter="curso">
 <div class="ARCKHÉ-bar"><div class="ARCKHÉ-bar__fill" data-ARCKHÉ-meter-fill=""></div></div>
@@ -357,34 +357,34 @@
 </div>
 </div>
 </header>
-<!-- ======================= O QUE êâ° ======================= -->
+<!-- ======================= O QUE É ======================= -->
 <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-<h2 class="text-2xl font-bold mb-6">O que vocêÂª vai entender aqui</h2>
+<h2 class="text-2xl font-bold mb-6">O que você vai entender aqui</h2>
 <div class="ARCKHÉ-prose text-neutral-300 mb-8" style="margin-inline:0">
 <p data-ARCKHÉ-block="landing-oque-p1">
-          A API do Claude êÂ© <strong class="text-amber-400">stateless</strong>: a cada mensagem, a
-          conversa inteira (ferramentas + prompt de sistema + histêÂ³rico) êÂ© reenviada. O
-          <strong class="text-amber-400">prompt caching</strong> guarda esse comeêÂ§o jêÂ¡ processado e o
-          reaproveita ê¢â¬â em vez de reprocessar tudo do zero a cada turno. êâ° um
-          <strong class="text-amber-400">casamento de prefixo</strong>: a chave do cache sêÂ£o os bytes
-          exatos atêÂ© um ponto de corte; um êÂºnico byte diferente no meio invalida tudo dali pra frente.
+          A API do Claude é <strong class="text-amber-400">stateless</strong>: a cada mensagem, a
+          conversa inteira (ferramentas + prompt de sistema + histórico) é reenviada. O
+          <strong class="text-amber-400">prompt caching</strong> guarda esse começo já processado e o
+          reaproveita — em vez de reprocessar tudo do zero a cada turno. É um
+          <strong class="text-amber-400">casamento de prefixo</strong>: a chave do cache são os bytes
+          exatos até um ponto de corte; um único byte diferente no meio invalida tudo dali pra frente.
         </p>
 </div>
 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-6">
-<div aria-hidden="true" class="text-3xl mb-3">ê°Å¸ââ</div>
-<h3 class="text-lg font-semibold mb-2 text-amber-400">Os termos, sem mistêÂ©rio</h3>
-<p class="text-sm text-neutral-400">Hit, miss, write, TTL, breakpoint, <code class="font-mono text-xs">cache_read_input_tokens</code> ê¢â¬â cada um definido na 1êÂª apariêÂ§êÂ£o.</p>
+<div aria-hidden="true" class="text-3xl mb-3">📖</div>
+<h3 class="text-lg font-semibold mb-2 text-amber-400">Os termos, sem mistério</h3>
+<p class="text-sm text-neutral-400">Hit, miss, write, TTL, breakpoint, <code class="font-mono text-xs">cache_read_input_tokens</code> — cada um definido na 1ª aparição.</p>
 </div>
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-6">
-<div aria-hidden="true" class="text-3xl mb-3">ê°Å¸âÂ§</div>
+<div aria-hidden="true" class="text-3xl mb-3">🔧</div>
 <h3 class="text-lg font-semibold mb-2 text-amber-400">O que quebra o cache</h3>
-<p class="text-sm text-neutral-400">Mudar a lista de <code class="font-mono text-xs">tools</code>, datas no system, ordem nêÂ£o-determinêÂ­stica ê¢â¬â os silent invalidators e como achêÂ¡-los.</p>
+<p class="text-sm text-neutral-400">Mudar a lista de <code class="font-mono text-xs">tools</code>, datas no system, ordem não-determinística — os silent invalidators e como achá-los.</p>
 </div>
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-6">
-<div aria-hidden="true" class="text-3xl mb-3">ê°Å¸âÂ¸</div>
+<div aria-hidden="true" class="text-3xl mb-3">💸</div>
 <h3 class="text-lg font-semibold mb-2 text-amber-400">A economia real</h3>
-<p class="text-sm text-neutral-400">Read ~0,1êâ êÂ· write ~1,25êâ êÂ· nêÂ£o-cacheado 1êâ. Quando o cache paga, e quando compactar vale mais.</p>
+<p class="text-sm text-neutral-400">Read ~0,1× · write ~1,25× · não-cacheado 1×. Quando o cache paga, e quando compactar vale mais.</p>
 </div>
 </div>
 </section>
@@ -392,47 +392,47 @@
 <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-14">
 <h2 class="text-2xl font-bold mb-6">As 3 trilhas</h2>
 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-<!-- Trilha 1 ê¢â¬â Emerald -->
-<a class="group bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-2xl border border-emerald-500/30 hover:border-emerald-500/30 p-6 transition-all" href="curso/trilha1/index.html">
+<!-- Trilha 1 — Emerald -->
+<a class="group bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-2xl border border-emerald-500/30 hover:border-emerald-500/30 p-6 transition-all" href="https://linnoff88-dev.github.io/arckhe-cccache/1/index.html">
 <div class="flex items-center justify-between mb-3">
 <span class="inline-block px-3 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-semibold rounded-full">TRILHA 1</span>
-<span class="text-xs text-neutral-500">2 mêÂ³dulos</span>
+<span class="text-xs text-neutral-500">2 módulos</span>
 </div>
 <h3 class="text-xl font-bold mb-2 group-hover:text-emerald-400 transition-colors">Fundamentos e termos</h3>
-<p class="text-sm text-neutral-400 mb-4">O problema do reprocessamento, a ideia do prefixo, hit/miss/write, breakpoint e os campos de verificaêÂ§êÂ£o. Cada termo definido na 1êÂª apariêÂ§êÂ£o.</p>
+<p class="text-sm text-neutral-400 mb-4">O problema do reprocessamento, a ideia do prefixo, hit/miss/write, breakpoint e os campos de verificação. Cada termo definido na 1ª aparição.</p>
 <div aria-label="Progresso da trilha 1" class="ARCKHÉ-meter" data-ARCKHÉ-meter="trilha:1">
 <div class="ARCKHÉ-bar"><div class="ARCKHÉ-bar__fill" data-ARCKHÉ-meter-fill=""></div></div>
 <span class="text-xs text-emerald-400 font-semibold" data-ARCKHÉ-meter-pct="">0%</span>
 </div>
-<span class="inline-flex items-center mt-4 text-emerald-400 text-sm font-semibold group-hover:gap-1 transition-all">Abrir trilha ê¢â â</span>
+<span class="inline-flex items-center mt-4 text-emerald-400 text-sm font-semibold group-hover:gap-1 transition-all">Abrir trilha →</span>
 </a>
-<!-- Trilha 2 ê¢â¬â Blue -->
-<a class="group bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-2xl border border-blue-500/30 hover:border-blue-500/30 p-6 transition-all" href="curso/trilha2/index.html">
+<!-- Trilha 2 — Blue -->
+<a class="group bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-2xl border border-blue-500/30 hover:border-blue-500/30 p-6 transition-all" href="https://linnoff88-dev.github.io/arckhe-cccache/2/index.html">
 <div class="flex items-center justify-between mb-3">
 <span class="inline-block px-3 py-1 bg-blue-500/20 text-blue-400 text-xs font-semibold rounded-full">TRILHA 2</span>
-<span class="text-xs text-neutral-500">3 mêÂ³dulos</span>
+<span class="text-xs text-neutral-500">3 módulos</span>
 </div>
-<h3 class="text-xl font-bold mb-2 group-hover:text-blue-400 transition-colors">TêÂ©cnico</h3>
-<p class="text-sm text-neutral-400 mb-4">O cache dentro de uma conversa que cresce, skills e ferramentas (anexar vs quebrar), e a invalidaêÂ§êÂ£o a fundo ê¢â¬â com exemplos copy-run.</p>
+<h3 class="text-xl font-bold mb-2 group-hover:text-blue-400 transition-colors">Técnico</h3>
+<p class="text-sm text-neutral-400 mb-4">O cache dentro de uma conversa que cresce, skills e ferramentas (anexar vs quebrar), e a invalidação a fundo — com exemplos copy-run.</p>
 <div aria-label="Progresso da trilha 2" class="ARCKHÉ-meter" data-ARCKHÉ-meter="trilha:2">
 <div class="ARCKHÉ-bar"><div class="ARCKHÉ-bar__fill" data-ARCKHÉ-meter-fill=""></div></div>
 <span class="text-xs text-blue-400 font-semibold" data-ARCKHÉ-meter-pct="">0%</span>
 </div>
-<span class="inline-flex items-center mt-4 text-blue-400 text-sm font-semibold group-hover:gap-1 transition-all">Abrir trilha ê¢â â</span>
+<span class="inline-flex items-center mt-4 text-blue-400 text-sm font-semibold group-hover:gap-1 transition-all">Abrir trilha →</span>
 </a>
-<!-- Trilha 3 ê¢â¬â Purple -->
-<a class="group bg-gradient-to-br from-purple-900/30 to-dark-800 rounded-2xl border border-purple-500/30 hover:border-purple-500/30 p-6 transition-all" href="curso/trilha3/index.html">
+<!-- Trilha 3 — Purple -->
+<a class="group bg-gradient-to-br from-purple-900/30 to-dark-800 rounded-2xl border border-purple-500/30 hover:border-purple-500/30 p-6 transition-all" href="https://linnoff88-dev.github.io/arckhe-cccache/3/index.html">
 <div class="flex items-center justify-between mb-3">
 <span class="inline-block px-3 py-1 bg-purple-500/20 text-purple-400 text-xs font-semibold rounded-full">TRILHA 3</span>
-<span class="text-xs text-neutral-500">3 mêÂ³dulos</span>
+<span class="text-xs text-neutral-500">3 módulos</span>
 </div>
-<h3 class="text-xl font-bold mb-2 group-hover:text-purple-400 transition-colors">Boas prêÂ¡ticas avanêÂ§adas</h3>
-<p class="text-sm text-neutral-400 mb-4">Cache vs compactaêÂ§êÂ£o, arquitetura prêÂ³-cache e auditoria, e um mêÂ³dulo de prompts prontos copy-run pra usar no Claude Code hoje.</p>
+<h3 class="text-xl font-bold mb-2 group-hover:text-purple-400 transition-colors">Boas práticas avançadas</h3>
+<p class="text-sm text-neutral-400 mb-4">Cache vs compactação, arquitetura pró-cache e auditoria, e um módulo de prompts prontos copy-run pra usar no Claude Code hoje.</p>
 <div aria-label="Progresso da trilha 3" class="ARCKHÉ-meter" data-ARCKHÉ-meter="trilha:3">
 <div class="ARCKHÉ-bar"><div class="ARCKHÉ-bar__fill" data-ARCKHÉ-meter-fill=""></div></div>
 <span class="text-xs text-purple-400 font-semibold" data-ARCKHÉ-meter-pct="">0%</span>
 </div>
-<span class="inline-flex items-center mt-4 text-purple-400 text-sm font-semibold group-hover:gap-1 transition-all">Abrir trilha ê¢â â</span>
+<span class="inline-flex items-center mt-4 text-purple-400 text-sm font-semibold group-hover:gap-1 transition-all">Abrir trilha →</span>
 </a>
 </div>
 </section>
@@ -442,18 +442,18 @@
 <h2 class="text-2xl font-bold mb-6">Como usar este curso</h2>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
 <ul class="space-y-3 text-neutral-300">
-<li class="flex items-start gap-2"><span aria-hidden="true" class="text-amber-400 mt-0.5">ê¢Åâ</span><span><strong>Marque cada têÂ³pico como lido</strong> ê¢â¬â as barras de progresso do mêÂ³dulo, da trilha e do curso sobem juntas.</span></li>
-<li class="flex items-start gap-2"><span aria-hidden="true" class="text-amber-400 mt-0.5">ê¢Åâ</span><span><strong>Grife e anote no prêÂ³prio texto</strong> ê¢â¬â selecione um trecho para grifar, anotar ou marcar como dêÂºvida.</span></li>
-<li class="flex items-start gap-2"><span aria-hidden="true" class="text-amber-400 mt-0.5">ê¢Åâ</span><span><strong>Abra "Minha jornada"</strong> ê¢â¬â veja progresso, dêÂºvidas e notas, e continue de onde parou.</span></li>
+<li class="flex items-start gap-2"><span aria-hidden="true" class="text-amber-400 mt-0.5">✓</span><span><strong>Marque cada tópico como lido</strong> — as barras de progresso do módulo, da trilha e do curso sobem juntas.</span></li>
+<li class="flex items-start gap-2"><span aria-hidden="true" class="text-amber-400 mt-0.5">✓</span><span><strong>Grife e anote no próprio texto</strong> — selecione um trecho para grifar, anotar ou marcar como dúvida.</span></li>
+<li class="flex items-start gap-2"><span aria-hidden="true" class="text-amber-400 mt-0.5">✓</span><span><strong>Abra "Minha jornada"</strong> — veja progresso, dúvidas e notas, e continue de onde parou.</span></li>
 </ul>
 <ul class="space-y-3 text-neutral-300">
-<li class="flex items-start gap-2"><span aria-hidden="true" class="text-amber-400 mt-0.5">ê¢Åâ</span><span><strong>Ajuste a aparêÂªncia</strong> ê¢â¬â tema (escuro/claro/sêÂ©pia/foco/alto contraste), fonte, tamanho, largura e entrelinha.</span></li>
-<li class="flex items-start gap-2"><span aria-hidden="true" class="text-amber-400 mt-0.5">ê¢Åâ</span><span><strong>Exporte sua jornada</strong> ê¢â¬â baixe um <code class="font-mono text-xs">.json</code> com seu progresso e importe em outro dispositivo.</span></li>
-<li class="flex items-start gap-2"><span aria-hidden="true" class="text-amber-400 mt-0.5">ê¢Åâ</span><span><strong>100% offline</strong> ê¢â¬â abre direto do arquivo, sem servidor. Seu progresso fica sêÂ³ no seu navegador.</span></li>
+<li class="flex items-start gap-2"><span aria-hidden="true" class="text-amber-400 mt-0.5">✓</span><span><strong>Ajuste a aparência</strong> — tema (escuro/claro/sépia/foco/alto contraste), fonte, tamanho, largura e entrelinha.</span></li>
+<li class="flex items-start gap-2"><span aria-hidden="true" class="text-amber-400 mt-0.5">✓</span><span><strong>Exporte sua jornada</strong> — baixe um <code class="font-mono text-xs">.json</code> com seu progresso e importe em outro dispositivo.</span></li>
+<li class="flex items-start gap-2"><span aria-hidden="true" class="text-amber-400 mt-0.5">✓</span><span><strong>100% offline</strong> — abre direto do arquivo, sem servidor. Seu progresso fica só no seu navegador.</span></li>
 </ul>
 </div>
 <div class="flex flex-col sm:flex-row gap-4">
-<a class="flex-1 text-center px-6 py-3 bg-amber-600 hover:bg-amber-500 text-white rounded-lg font-semibold transition-colors" href="curso/trilha1/index.html">ComeêÂ§ar agora ê¢â â</a>
+<a class="flex-1 text-center px-6 py-3 bg-amber-600 hover:bg-amber-500 text-white rounded-lg font-semibold transition-colors" href="https://linnoff88-dev.github.io/arckhe-cccache/1/index.html">Começar agora →</a>
 <button class="flex-1 text-center px-6 py-3 bg-dark-700 hover:bg-dark-600 text-neutral-200 rounded-lg font-semibold transition-colors" data-ARCKHÉ-journey-open="" type="button">Abrir minha jornada</button>
 </div>
 </div>
@@ -462,7 +462,7 @@
 <!-- ======================= FOOTER ======================= -->
 <footer class="border-t border-dark-600 py-8">
 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-<p>cccache ê¢â¬â Prompt Caching no Claude Code êÂ· Curso <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">ARCKHÉ AI</a> êÂ· 2026</p>
+<p>cccache — Prompt Caching no Claude Code · Curso <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">ARCKHÉ AI</a> · 2026</p>
 </div>
 </footer>
 <!-- ======================= SCRIPTS ======================= -->
@@ -480,7 +480,7 @@
             // reconstruir caminho relativo a partir do href salvo (nome do arquivo)
             var file = String(meta.lastModuleHref);
             var m = /modulo-(\d)-(\d)/.exec(file);
-            if (m) { href = 'curso/trilha' + m[1] + '/' + file.split('/').pop(); }
+            if (m) { href = 'https://linnoff88-dev.github.io/arckhe-cccache/' + m[1] + '/' + file.split('/').pop(); }
             btn.classList.remove('hidden');
             btn.classList.add('inline-flex');
             btn.removeAttribute('data-ARCKHÉ-resume');

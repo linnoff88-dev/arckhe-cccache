@@ -25,7 +25,7 @@
   --accent-s: 64%;
   --accent-l: 52%;
   --accent: hsl(var(--accent-h) var(--accent-s) var(--accent-l));
-  --accent-2: #38bdf8;              /* ciano â€” anel de foco / secundaria */
+  --accent-2: #697B93;              /* ciano â€” anel de foco / secundaria */
 
   /* ===== TEMA DEFAULT = ARCKHÉ-dark (baseline intacta) ===== */
   --bg: #111827;
@@ -34,7 +34,7 @@
   --text: #e6e6e6;                  /* nunca #fff puro (#23) */
   --text-muted: #9ca3af;           /* 6.2:1 sobre --bg (AA) */
   --border: #374151;
-  --primary: #facc15;              /* amber â€” so fill/borda/destaque */
+  --primary: #6c67bd;              /* amber â€” so fill/borda/destaque */
   --shadow: rgba(0,0,0,.45);
 
   /* highlight swatches (constantes entre temas) */
@@ -54,8 +54,8 @@ html:not(.dark) {
   --text: #111827;
   --text-muted: #4b5563;           /* 7.7:1 sobre --bg (AA/AAA) */
   --border: #d1d5db;
-  --primary: #a16207;              /* amber-700 â€” texto de acento no claro */
-  --accent-2: #0369a1;
+  --primary: #6C67BD;              /* amber-700 â€” texto de acento no claro */
+  --accent-2: #697B93;
   --shadow: rgba(15, 23, 42, .12);
   color-scheme: light;
 }
@@ -68,8 +68,8 @@ html[data-theme="sepia"] {
   --text: #40372a;                 /* ~8.7:1 sobre --bg */
   --text-muted: #6a5c44;           /* ~4.9:1 sobre --bg (AA) */
   --border: #d8c8a4;
-  --primary: #92400e;              /* amber-800 (ambar nunca texto claro #23) */
-  --accent-2: #0369a1;
+  --primary: #6C67BD;              /* amber-800 (ambar nunca texto claro #23) */
+  --accent-2: #697B93;
   --shadow: rgba(87, 66, 30, .16);
   color-scheme: light;
 }
@@ -118,9 +118,9 @@ html:is([data-theme="sepia"], [data-theme="contraste"]) .border-dark-600,
 html:is([data-theme="sepia"], [data-theme="contraste"]) .border-dark-700 { border-color: var(--border) !important; }
 html:is([data-theme="sepia"], [data-theme="contraste"]) [class*="bg-gradient-to"] { background-image: none !important; }
 /* ambar como texto no sepia cai para o token escuro; ciano do link idem */
-html[data-theme="sepia"] .text-sky-400 { color: #0369a1 !important; }
+html[data-theme="sepia"] .text-sky-400 { color: #697B93 !important; }
 html[data-theme="sepia"] .text-yellow-400,
-html[data-theme="sepia"] .text-primary { color: #92400e !important; }
+html[data-theme="sepia"] .text-primary { color: #6C67BD !important; }
 
 /* diagramas SVG: suavizar neon fora do dark saturado */
 html:not(.dark) svg[role="img"],
@@ -365,7 +365,7 @@ html:not(.dark) mark.ARCKHÉ-hl { color: inherit; }
 .ARCKHÉ-accent-grid button[data-ARCKHÉ-set-accent="emerald"] { background: #34d399; }
 .ARCKHÉ-accent-grid button[data-ARCKHÉ-set-accent="blue"]    { background: #60a5fa; }
 .ARCKHÉ-accent-grid button[data-ARCKHÉ-set-accent="purple"]  { background: #c084fc; }
-.ARCKHÉ-accent-grid button[data-ARCKHÉ-set-accent="amber"]   { background: #fbbf24; }
+.ARCKHÉ-accent-grid button[data-ARCKHÉ-set-accent="amber"]   { background: #AA85B1; }
 .ARCKHÉ-accent-grid button[data-ARCKHÉ-set-accent="teal"]    { background: #2dd4bf; }
 .ARCKHÉ-accent-grid button[data-ARCKHÉ-set-accent="rose"]    { background: #fb7185; }
 .ARCKHÉ-accent-grid button.is-active,
