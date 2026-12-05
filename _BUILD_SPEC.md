@@ -7,11 +7,11 @@
 
 ## Identidade do curso
 
-- **courseId (meta `inema-course` e namespace `inema.<courseId>`):** `cccache`
+- **courseId (meta `arckhe-course` e namespace `arckhé.<courseId>`):** `cccache`
 - **Título:** `cccache — Prompt Caching no Claude Code`
 - **Subtítulo/promessa:** Entenda de verdade o cache que roda por baixo quando você conversa com o Claude Code — o que reaproveita, o que quebra, e como pagar 10% em vez de 100% pelo contexto.
 - **Público:** quem usa o Claude Code no dia a dia e quer economia, velocidade e contexto controlado (não precisa ser dev de API).
-- **Offline-first:** curso 100% `file://`. SEM dependência de rede. SVGs inline obrigatórios (nada de inemaimg/CDN de imagem). Tailwind via CDN é o único externo (padrão da skill).
+- **Offline-first:** curso 100% `file://`. SEM dependência de rede. SVGs inline obrigatórios (nada de arckheimg/CDN de imagem). Tailwind via CDN é o único externo (padrão da skill).
 
 ## Paleta por trilha
 
@@ -40,7 +40,7 @@ Rótulos dos botões: `Fundamentos` (T1), `Técnico` (T2), `Boas práticas` (T3)
 
 ## Manifesto do curso (erro #28 — COLAR IDÊNTICO no `<head>` de TODA página)
 
-Cada agente ajusta a forma exata ao LEARN-LAYER §1.7/§3.9, mas mantém estes `id`/`title`/`topics`/`href` SEM alterar. `topics` casa 1:1 com os `data-inema-topic="<moduloId>#<topicoId>"` reais de cada módulo.
+Cada agente ajusta a forma exata ao LEARN-LAYER §1.7/§3.9, mas mantém estes `id`/`title`/`topics`/`href` SEM alterar. `topics` casa 1:1 com os `data-arckhe-topic="<moduloId>#<topicoId>"` reais de cada módulo.
 
 ```json
 {
@@ -168,7 +168,7 @@ Cada agente ajusta a forma exata ao LEARN-LAYER §1.7/§3.9, mas mantém estes `
 ---
 
 ## Checklist de consistência entre agentes (conferir antes de entregar cada página)
-1. `courseId = cccache` no `<meta name="inema-course">` e no namespace.
+1. `courseId = cccache` no `<meta name="arckhe-course">` e no namespace.
 2. Manifesto IDÊNTICO (o JSON acima) no `<head>` de toda página.
 3. Nav idêntico (3 trilhas + ARCKHÉ AI.CLUB sky + theme toggle), links relativos certos pela profundidade.
 4. `../../assets/learn.css` e `../../assets/learn.js` nas páginas de `curso/trilhaN/`; `assets/...` na landing.

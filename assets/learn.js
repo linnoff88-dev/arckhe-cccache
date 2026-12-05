@@ -3,7 +3,7 @@
    IIFE window.ARCKHÉ AI — camada de aprendizagem completa (LEARN-LAYER §2).
    Self-contained, sem deps, sem build, abre em file://.
    Idempotente (__core), re-entrant (S.bound), feature-detect por data-*.
-   courseId default = detectado do <meta name="inema-course"> (cccache).
+   courseId default = detectado do <meta name="arckhe-course"> (cccache).
    Toda I/O no-throw; probe de storage -> modo efemero; anti-XSS textContent.
    ========================================================================= */
 (function (window, document) {
@@ -13,9 +13,9 @@
   /* ---------- constantes ---------- */
   var SCHEMA_VERSION = 1;
   var PREFS_SCHEMA = 1;
-  var PREFS_KEY = 'inema.prefs';
+  var PREFS_KEY = 'arckhe.prefs';
   var SWATCHES = ['yellow', 'green', 'blue', 'pink', 'doubt'];
-  var THEMES = ['inema-dark', 'claro', 'sepia', 'foco', 'contraste'];
+  var THEMES = ['arckhe-dark', 'claro', 'sepia', 'foco', 'contraste'];
   var FONTS = ['inter', 'system', 'leitura'];
   var FONT_SCALES = [100, 112, 125];
   var LINE_WIDTHS = [60, 68, 75];
@@ -34,7 +34,7 @@
     leitura: "'Iowan Old Style', 'Palatino Linotype', Georgia, Cambria, 'Times New Roman', serif"
   };
   var CYCLE = { theme: THEMES, font: FONTS, fontScale: FONT_SCALES, lineWidth: LINE_WIDTHS, leading: LEADINGS, accent: Object.keys(ACCENTS) };
-  var CORE_VARS = ['--bg', '--surface', '--surface-2', '--text', '--text-muted', '--border', '--primary', '--accent', '--accent-2', '--measure', '--lh-body', '--font-body', '--accent-h', '--accent-s', '--accent-l', '--inema-font-scale', '--fs-root'];
+  var CORE_VARS = ['--bg', '--surface', '--surface-2', '--text', '--text-muted', '--border', '--primary', '--accent', '--accent-2', '--measure', '--lh-body', '--font-body', '--accent-h', '--accent-s', '--accent-l', '--arckhe-font-scale', '--fs-root'];
 
   /* ---------- estado runtime ---------- */
   var S = {
@@ -60,7 +60,7 @@
   function rawRemove(k) { try { window.localStorage.removeItem(k); } catch (e) { } }
 
   function probeStorage() {
-    var probe = '__inema_probe__';
+    var probe = '__arckhé_probe__';
     try {
       window.localStorage.setItem(probe, '1');
       var ok = window.localStorage.getItem(probe) === '1';
@@ -108,7 +108,7 @@
   function removeKey(key) { delete S.mem[key]; if (!S.ephemeral) { rawRemove(key); } }
 
   /* ---------- chaves namespaced por curso ---------- */
-  function nk(sub) { return 'inema.' + S.courseId + '.' + sub; }
+  function nk(sub) { return 'arckhé.' + S.courseId + '.' + sub; }
   function getRead() { return storageGet(nk('read'), {}); }
   function setRead(v) { return storageSet(nk('read'), v); }
   function getDoubts() { return storageGet(nk('doubts'), {}); }
@@ -125,7 +125,7 @@
      ======================================================================= */
   function sanitizeId(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9\-_]/g, '') || 'curso'; }
   function detectCourseId() {
-    var meta = document.querySelector('meta[name="inema-course"]');
+    var meta = document.querySelector('meta[name="arckhe-course"]');
     if (meta && meta.getAttribute('content')) { return sanitizeId(meta.getAttribute('content')); }
     var parts = (location.pathname || '').split('/').filter(Boolean);
     var slug = parts.length ? parts[parts.length - 1].replace(/\.html?$/, '') : '';
@@ -163,8 +163,8 @@
     if (_manifest !== undefined) { return _manifest; }
     var data = null;
     try {
-      var tag = document.querySelector('script[type="application/json"][data-inema-manifest]') ||
-                document.querySelector('script[data-inema-manifest]');
+      var tag = document.querySelector('script[type="application/json"][data-arckhe-manifest]') ||
+                document.querySelector('script[data-arckhe-manifest]');
       if (tag) { data = safeJSON(tag.textContent, null); }
       if (!data && window.ARCKHÉ AI_MANIFEST) { data = window.ARCKHÉ AI_MANIFEST; }
     } catch (e) { data = null; }
@@ -227,14 +227,14 @@
   }
 
   function domTotals(scope) {
-    var els = document.querySelectorAll('[data-inema-topic]');
+    var els = document.querySelectorAll('[data-arckhe-topic]');
     var read = getRead(); var done = 0, total = 0;
     for (var i = 0; i < els.length; i++) {
-      var id = els[i].getAttribute('data-inema-topic');
+      var id = els[i].getAttribute('data-arckhe-topic');
       var parts = keyParts(id);
       /* fallback por ancestral quando o id nao carrega track/module */
-      if (!parts.track) { var tr = els[i].closest && els[i].closest('[data-inema-track]'); if (tr) { parts.track = tr.getAttribute('data-inema-track'); } }
-      if (!parts.module) { var md = els[i].closest && els[i].closest('[data-inema-module]'); if (md) { parts.module = md.getAttribute('data-inema-module'); } }
+      if (!parts.track) { var tr = els[i].closest && els[i].closest('[data-arckhe-track]'); if (tr) { parts.track = tr.getAttribute('data-arckhe-track'); } }
+      if (!parts.module) { var md = els[i].closest && els[i].closest('[data-arckhe-module]'); if (md) { parts.module = md.getAttribute('data-arckhe-module'); } }
       if (inScope(parts, scope)) { total++; if (read[id] === true) { done++; } }
     }
     return { done: done, total: total };
@@ -267,24 +267,24 @@
     setRead(read);
     paintReadControls(id);
     renderMeters();
-    var sec = document.querySelector('[data-inema-topic="' + cssEsc(id) + '"]');
+    var sec = document.querySelector('[data-arckhe-topic="' + cssEsc(id) + '"]');
     saveCheckpoint(sec ? sec.id : null);
     celebrateIfComplete();
     var pr = progress('curso');
-    emit('inema:read', { id: id, read: bool, progress: pr });
-    emit('inema:progress', { kind: 'read', id: id, progress: pr });
+    emit('arckhé:read', { id: id, read: bool, progress: pr });
+    emit('arckhé:progress', { kind: 'read', id: id, progress: pr });
     updateJourneyBadge();
   }
 
   function toggleIdFor(btn) {
-    var sec = btn.closest ? btn.closest('[data-inema-topic]') : null;
-    if (sec) { return sec.getAttribute('data-inema-topic'); }
-    return btn.getAttribute('data-inema-read-toggle') || null;
+    var sec = btn.closest ? btn.closest('[data-arckhe-topic]') : null;
+    if (sec) { return sec.getAttribute('data-arckhe-topic'); }
+    return btn.getAttribute('data-arckhe-read-toggle') || null;
   }
 
   function paintReadControls(id) {
     var read = getRead();
-    var btns = document.querySelectorAll('[data-inema-read-toggle]');
+    var btns = document.querySelectorAll('[data-arckhe-read-toggle]');
     for (var i = 0; i < btns.length; i++) {
       var btn = btns[i];
       var bid = toggleIdFor(btn);
@@ -292,19 +292,19 @@
       var on = read[bid] === true;
       btn.setAttribute('aria-pressed', on ? 'true' : 'false');
       btn.classList.toggle('is-read', on);
-      var sec = btn.closest ? btn.closest('[data-inema-topic]') : null;
+      var sec = btn.closest ? btn.closest('[data-arckhe-topic]') : null;
       if (sec) { sec.classList.toggle('is-read', on); }
       /* forma compacta: sem os 4 spans canonicos -> troca texto */
-      var hasSpans = btn.querySelector('.inema-ico-todo, .inema-ico-done, .inema-label-todo, .inema-label-done');
-      var slot = btn.querySelector('[data-inema-read-label]');
+      var hasSpans = btn.querySelector('.arckhe-ico-todo, .arckhe-ico-done, .arckhe-label-todo, .arckhe-label-done');
+      var slot = btn.querySelector('[data-arckhe-read-label]');
       if (!hasSpans) {
         if (slot) { slot.textContent = on ? 'Lido' : 'Marcar como lido'; }
-        else if (!btn.querySelector('.inema-read-icon') && !btn.querySelector('.inema-read-label')) {
+        else if (!btn.querySelector('.arckhe-read-icon') && !btn.querySelector('.arckhe-read-label')) {
           btn.textContent = on ? 'Lido' : 'Marcar como lido';
         }
       }
-      var ic = btn.querySelector('.inema-read-icon'); if (ic) { ic.textContent = on ? '●' : '○'; }
-      var rl = btn.querySelector('.inema-read-label'); if (rl) { rl.textContent = on ? 'Lido' : 'Marcar como lido'; }
+      var ic = btn.querySelector('.arckhe-read-icon'); if (ic) { ic.textContent = on ? '●' : '○'; }
+      var rl = btn.querySelector('.arckhe-read-label'); if (rl) { rl.textContent = on ? 'Lido' : 'Marcar como lido'; }
     }
   }
 
@@ -331,23 +331,23 @@
   }
 
   function renderMeters() {
-    var meters = document.querySelectorAll('[data-inema-meter]');
+    var meters = document.querySelectorAll('[data-arckhe-meter]');
     for (var i = 0; i < meters.length; i++) {
       var m = meters[i];
-      var scope = normalizeScope(m.getAttribute('data-inema-meter'));
+      var scope = normalizeScope(m.getAttribute('data-arckhe-meter'));
       var pr = progress(scope);
       if (!m.getAttribute('role')) { m.setAttribute('role', 'progressbar'); }
       m.setAttribute('aria-valuemin', '0');
       m.setAttribute('aria-valuemax', '100');
       m.setAttribute('aria-valuenow', String(pr.pct));
       m.setAttribute('aria-valuetext', pr.done + ' de ' + pr.total + ' (' + pr.pct + '%)');
-      m.style.setProperty('--inema-pct', pr.pct);
-      m.style.setProperty('--inema-pct-num', pr.pct);
-      setSlot(m, '[data-inema-meter-pct], .inema-meter-pct, .inema-ring__value', pr.pct + '%');
-      setSlot(m, '[data-inema-meter-frac], .inema-meter-count', pr.done + ' de ' + pr.total);
-      var fill = m.querySelector('[data-inema-meter-fill], .inema-bar__fill');
+      m.style.setProperty('--arckhe-pct', pr.pct);
+      m.style.setProperty('--arckhe-pct-num', pr.pct);
+      setSlot(m, '[data-arckhe-meter-pct], .arckhe-meter-pct, .arckhe-ring__value', pr.pct + '%');
+      setSlot(m, '[data-arckhe-meter-frac], .arckhe-meter-count', pr.done + ' de ' + pr.total);
+      var fill = m.querySelector('[data-arckhe-meter-fill], .arckhe-bar__fill');
       if (fill) { fill.style.width = pr.pct + '%'; }
-      var ring = m.querySelector('[data-inema-ring]');
+      var ring = m.querySelector('[data-arckhe-ring]');
       if (ring) {
         var r = parseFloat(ring.getAttribute('r')) || 16;
         var c = 2 * Math.PI * r;
@@ -367,7 +367,7 @@
     else { d[id] = { ts: Date.now(), resolved: false }; active = true; }
     setDoubts(d);
     paintDoubtControls(id);
-    emit('inema:doubt', { id: id, active: active, kind: 'topic' });
+    emit('arckhé:doubt', { id: id, active: active, kind: 'topic' });
     updateJourneyBadge();
     return active;
   }
@@ -377,20 +377,20 @@
     if (!d[id]) { d[id] = { ts: Date.now(), resolved: false }; }
     d[id].resolved = !!bool;
     setDoubts(d);
-    emit('inema:doubt', { id: id, resolved: !!bool, kind: 'topic' });
+    emit('arckhé:doubt', { id: id, resolved: !!bool, kind: 'topic' });
     updateJourneyBadge();
     return d[id];
   }
 
   function doubtIdFor(btn) {
-    var sec = btn.closest ? btn.closest('[data-inema-topic]') : null;
-    if (sec) { return sec.getAttribute('data-inema-topic'); }
-    return btn.getAttribute('data-inema-doubt-toggle') || null;
+    var sec = btn.closest ? btn.closest('[data-arckhe-topic]') : null;
+    if (sec) { return sec.getAttribute('data-arckhe-topic'); }
+    return btn.getAttribute('data-arckhe-doubt-toggle') || null;
   }
 
   function paintDoubtControls(id) {
     var d = getDoubts();
-    var btns = document.querySelectorAll('[data-inema-doubt-toggle]');
+    var btns = document.querySelectorAll('[data-arckhe-doubt-toggle]');
     for (var i = 0; i < btns.length; i++) {
       var btn = btns[i];
       var bid = doubtIdFor(btn);
@@ -398,7 +398,7 @@
       var on = !!d[bid];
       btn.setAttribute('aria-pressed', on ? 'true' : 'false');
       btn.classList.toggle('is-doubt', on);
-      var sec = btn.closest ? btn.closest('[data-inema-topic]') : null;
+      var sec = btn.closest ? btn.closest('[data-arckhe-topic]') : null;
       if (sec) { sec.classList.toggle('has-doubt', on); }
     }
   }
@@ -438,7 +438,7 @@
   function closestBlock(node) {
     var el = (node && node.nodeType === 3) ? node.parentNode : node;
     while (el && el !== document.body) {
-      if (el.nodeType === 1 && el.hasAttribute && el.hasAttribute('data-inema-block')) { return el; }
+      if (el.nodeType === 1 && el.hasAttribute && el.hasAttribute('data-arckhe-block')) { return el; }
       el = el.parentNode;
     }
     return null;
@@ -447,7 +447,7 @@
   function isInsideHl(n) {
     var p = n.parentNode;
     while (p && p !== document.body) {
-      if (p.nodeType === 1 && p.classList && p.classList.contains('inema-hl')) { return true; }
+      if (p.nodeType === 1 && p.classList && p.classList.contains('arckhe-hl')) { return true; }
       p = p.parentNode;
     }
     return false;
@@ -501,11 +501,11 @@
 
   function makeMark(rec) {
     var mark = document.createElement('mark');
-    mark.className = 'inema-hl inema-hl--' + rec.color;
-    mark.setAttribute('data-inema-note', rec.id);
-    mark.setAttribute('data-inema-color', rec.color);
+    mark.className = 'arckhe-hl arckhe-hl--' + rec.color;
+    mark.setAttribute('data-arckhe-note', rec.id);
+    mark.setAttribute('data-arckhe-color', rec.color);
     mark.setAttribute('data-hl', rec.color);
-    if (rec.note != null) { mark.setAttribute('data-inema-hasnote', '1'); mark.setAttribute('data-has-note', 'true'); }
+    if (rec.note != null) { mark.setAttribute('data-arckhe-hasnote', '1'); mark.setAttribute('data-has-note', 'true'); }
     return mark;
   }
 
@@ -519,20 +519,20 @@
       var idx = block.textContent.indexOf(rec.quote);
       if (idx >= 0) {
         rec.anchor = rec.anchor || {};
-        rec.anchor.blockId = block.getAttribute('data-inema-block');
+        rec.anchor.blockId = block.getAttribute('data-arckhe-block');
         rec.anchor.startOffset = idx; rec.anchor.endOffset = idx + rec.quote.length;
         applied = wrapRangeInBlock(block, idx, idx + rec.quote.length, rec);
       }
     }
     if (!applied && rec.quote) {
       var main = document.querySelector('main') || document.body;
-      var blocks = main.querySelectorAll('[data-inema-block]');
+      var blocks = main.querySelectorAll('[data-arckhe-block]');
       for (var i = 0; i < blocks.length && !applied; i++) {
         var b = blocks[i];
         var j = b.textContent.indexOf(rec.quote);
         if (j >= 0) {
           rec.anchor = rec.anchor || {};
-          rec.anchor.blockId = b.getAttribute('data-inema-block');
+          rec.anchor.blockId = b.getAttribute('data-arckhe-block');
           rec.anchor.startOffset = j; rec.anchor.endOffset = j + rec.quote.length;
           applied = wrapRangeInBlock(b, j, j + rec.quote.length, rec);
         }
@@ -558,7 +558,7 @@
         range = clamp;
       } catch (e) { }
     }
-    var blockId = block.getAttribute('data-inema-block');
+    var blockId = block.getAttribute('data-arckhe-block');
     var offs = rangeOffsetsInBlock(block, range);
     var quote = range.toString();
     if (!quote) { return null; }
@@ -576,8 +576,8 @@
     notes[blockId].push(rec);
     applyRecord(block, rec);
     setNotes(notes);
-    emit('inema:note', { id: rec.id, color: color, hasNote: note != null, blockId: blockId });
-    if (color === 'doubt') { emit('inema:doubt', { id: rec.id, kind: 'note' }); updateJourneyBadge(); }
+    emit('arckhé:note', { id: rec.id, color: color, hasNote: note != null, blockId: blockId });
+    if (color === 'doubt') { emit('arckhé:doubt', { id: rec.id, kind: 'note' }); updateJourneyBadge(); }
     return rec.id;
   }
 
@@ -595,11 +595,11 @@
     var f = findRec(id); if (!f) { return false; }
     f.rec.note = (text != null && text !== '') ? String(text) : null;
     setNotes(f.notes);
-    var marks = document.querySelectorAll('mark[data-inema-note="' + cssEsc(id) + '"]');
+    var marks = document.querySelectorAll('mark[data-arckhe-note="' + cssEsc(id) + '"]');
     for (var i = 0; i < marks.length; i++) {
-      if (f.rec.note != null) { marks[i].setAttribute('data-inema-hasnote', '1'); marks[i].setAttribute('data-has-note', 'true'); }
+      if (f.rec.note != null) { marks[i].setAttribute('data-arckhe-hasnote', '1'); marks[i].setAttribute('data-has-note', 'true'); }
     }
-    emit('inema:note', { id: id, hasNote: f.rec.note != null, blockId: f.blockId });
+    emit('arckhé:note', { id: id, hasNote: f.rec.note != null, blockId: f.blockId });
     return true;
   }
 
@@ -612,16 +612,16 @@
     if ('tags' in patch && Array.isArray(patch.tags)) { rec.tags = patch.tags.slice(); }
     if (rec.color === 'doubt' && rec.tags.indexOf('duvida') < 0) { rec.tags.push('duvida'); }
     setNotes(f.notes);
-    var marks = document.querySelectorAll('mark[data-inema-note="' + cssEsc(id) + '"]');
+    var marks = document.querySelectorAll('mark[data-arckhe-note="' + cssEsc(id) + '"]');
     for (var i = 0; i < marks.length; i++) {
       var mk = marks[i];
-      mk.className = 'inema-hl inema-hl--' + rec.color;
-      mk.setAttribute('data-inema-color', rec.color);
+      mk.className = 'arckhe-hl arckhe-hl--' + rec.color;
+      mk.setAttribute('data-arckhe-color', rec.color);
       mk.setAttribute('data-hl', rec.color);
-      if (rec.note != null) { mk.setAttribute('data-inema-hasnote', '1'); mk.setAttribute('data-has-note', 'true'); }
-      else { mk.removeAttribute('data-inema-hasnote'); mk.removeAttribute('data-has-note'); }
+      if (rec.note != null) { mk.setAttribute('data-arckhe-hasnote', '1'); mk.setAttribute('data-has-note', 'true'); }
+      else { mk.removeAttribute('data-arckhe-hasnote'); mk.removeAttribute('data-has-note'); }
     }
-    emit('inema:note', { id: id, color: rec.color, hasNote: rec.note != null, blockId: f.blockId });
+    emit('arckhé:note', { id: id, color: rec.color, hasNote: rec.note != null, blockId: f.blockId });
     return true;
   }
 
@@ -631,14 +631,14 @@
     arr.splice(f.index, 1);
     if (arr.length === 0) { delete f.notes[f.blockId]; }
     setNotes(f.notes);
-    var marks = document.querySelectorAll('mark[data-inema-note="' + cssEsc(id) + '"]');
+    var marks = document.querySelectorAll('mark[data-arckhe-note="' + cssEsc(id) + '"]');
     for (var i = 0; i < marks.length; i++) {
       var mk = marks[i]; var parent = mk.parentNode;
       while (mk.firstChild) { parent.insertBefore(mk.firstChild, mk); }
       parent.removeChild(mk);
       if (parent.normalize) { parent.normalize(); }
     }
-    emit('inema:note', { id: id, removed: true, blockId: f.blockId });
+    emit('arckhé:note', { id: id, removed: true, blockId: f.blockId });
     updateJourneyBadge();
     return true;
   }
@@ -650,8 +650,8 @@
       var arr = notes[b] || [];
       for (var i = 0; i < arr.length; i++) {
         var rec = arr[i];
-        if (document.querySelector('mark[data-inema-note="' + cssEsc(rec.id) + '"]')) { continue; }
-        var block = document.querySelector('[data-inema-block="' + cssEsc(b) + '"]');
+        if (document.querySelector('mark[data-arckhe-note="' + cssEsc(rec.id) + '"]')) { continue; }
+        var block = document.querySelector('[data-arckhe-block="' + cssEsc(b) + '"]');
         var was = rec.orphan;
         applyRecord(block, rec);
         if (rec.orphan !== was) { changed = true; }
@@ -664,22 +664,22 @@
      POPOVER DE SELECAO
      ======================================================================= */
   function ensurePopover() {
-    var pop = document.querySelector('.inema-selpop');
+    var pop = document.querySelector('.arckhe-selpop');
     if (pop) { return pop; }
-    pop = el('div', { className: 'inema-selpop', role: 'toolbar', 'aria-label': 'Grifar ou anotar' });
+    pop = el('div', { className: 'arckhe-selpop', role: 'toolbar', 'aria-label': 'Grifar ou anotar' });
     var swatchLabels = { yellow: '', green: '', blue: '', pink: '', doubt: '?' };
     SWATCHES.forEach(function (sw) {
-      pop.appendChild(el('button', { type: 'button', 'data-inema-swatch': sw, 'data-hl': sw, title: sw === 'doubt' ? 'Marcar duvida' : ('Grifar ' + sw) }, swatchLabels[sw] || ''));
+      pop.appendChild(el('button', { type: 'button', 'data-arckhe-swatch': sw, 'data-hl': sw, title: sw === 'doubt' ? 'Marcar duvida' : ('Grifar ' + sw) }, swatchLabels[sw] || ''));
     });
-    pop.appendChild(el('span', { className: 'inema-selpop__sep' }));
-    pop.appendChild(el('button', { type: 'button', 'data-inema-act': 'note', className: 'inema-act', title: 'Adicionar nota' }, 'Nota'));
-    pop.appendChild(el('button', { type: 'button', 'data-inema-act': 'copy', className: 'inema-act', title: 'Copiar' }, 'Copiar'));
+    pop.appendChild(el('span', { className: 'arckhe-selpop__sep' }));
+    pop.appendChild(el('button', { type: 'button', 'data-arckhe-act': 'note', className: 'arckhe-act', title: 'Adicionar nota' }, 'Nota'));
+    pop.appendChild(el('button', { type: 'button', 'data-arckhe-act': 'copy', className: 'arckhe-act', title: 'Copiar' }, 'Copiar'));
     document.body.appendChild(pop);
     return pop;
   }
 
   function hidePopover() {
-    var pop = document.querySelector('.inema-selpop');
+    var pop = document.querySelector('.arckhe-selpop');
     if (pop) { pop.setAttribute('data-open', 'false'); pop.style.display = 'none'; }
   }
 
@@ -737,8 +737,8 @@
   /* mini-menu ao clicar numa marca existente */
   function openMarkMenu(mark) {
     closeMarkMenu();
-    var id = mark.getAttribute('data-inema-note');
-    var menu = el('div', { className: 'inema-marknote' });
+    var id = mark.getAttribute('data-arckhe-note');
+    var menu = el('div', { className: 'arckhe-marknote' });
     menu.appendChild(el('button', { type: 'button', 'data-mark-act': 'note' }, 'Nota'));
     menu.appendChild(el('button', { type: 'button', 'data-mark-act': 'remove' }, 'Excluir'));
     menu.setAttribute('data-mark-id', id);
@@ -748,20 +748,20 @@
     menu.style.left = (sx + rect.left) + 'px';
     menu.style.top = (sy + rect.bottom + 6) + 'px';
   }
-  function closeMarkMenu() { var m = document.querySelector('.inema-marknote'); if (m) { m.parentNode.removeChild(m); } }
+  function closeMarkMenu() { var m = document.querySelector('.arckhe-marknote'); if (m) { m.parentNode.removeChild(m); } }
 
   /* =======================================================================
      JORNADA — role=dialog, foco preso, ESC, inert no resto (#25)
      ======================================================================= */
   function ensureJourney() {
-    var ov = document.querySelector('.inema-journey-overlay');
+    var ov = document.querySelector('.arckhe-journey-overlay');
     if (ov) { return ov; }
-    ov = el('div', { className: 'inema-journey-overlay', 'aria-hidden': 'true' });
-    var panel = el('div', { className: 'inema-journey', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'inema-journey-title' });
-    var head = el('div', { className: 'inema-journey-head' });
-    head.appendChild(el('h2', { className: 'inema-journey-title', id: 'inema-journey-title' }, 'Minha jornada'));
-    head.appendChild(el('button', { type: 'button', className: 'inema-journey-close', 'aria-label': 'Fechar', title: 'Fechar (Esc)' }, '×'));
-    var body = el('div', { className: 'inema-journey-body' });
+    ov = el('div', { className: 'arckhe-journey-overlay', 'aria-hidden': 'true' });
+    var panel = el('div', { className: 'arckhe-journey', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'arckhe-journey-title' });
+    var head = el('div', { className: 'arckhe-journey-head' });
+    head.appendChild(el('h2', { className: 'arckhe-journey-title', id: 'arckhe-journey-title' }, 'Minha jornada'));
+    head.appendChild(el('button', { type: 'button', className: 'arckhe-journey-close', 'aria-label': 'Fechar', title: 'Fechar (Esc)' }, '×'));
+    var body = el('div', { className: 'arckhe-journey-body' });
     panel.appendChild(head); panel.appendChild(body);
     ov.appendChild(panel);
     document.body.appendChild(ov);
@@ -777,7 +777,7 @@
   }
 
   function journeyKeydown(e) {
-    var ov = document.querySelector('.inema-journey-overlay');
+    var ov = document.querySelector('.arckhe-journey-overlay');
     if (!ov || ov.style.display === 'none') { return; }
     if (e.key === 'Escape') { e.preventDefault(); closeJourney(); return; }
     if (e.key === 'Tab') {
@@ -816,18 +816,18 @@
   function openJourney() {
     S.journeyReturn = document.activeElement;
     var ov = ensureJourney();
-    renderJourney(ov.querySelector('.inema-journey-body'));
+    renderJourney(ov.querySelector('.arckhe-journey-body'));
     ov.style.display = 'flex';
     ov.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
     setInert(true, ov);
     document.addEventListener('keydown', journeyKeydown, true);
-    var close = ov.querySelector('.inema-journey-close');
+    var close = ov.querySelector('.arckhe-journey-close');
     if (close) { close.focus(); }
   }
 
   function closeJourney() {
-    var ov = document.querySelector('.inema-journey-overlay');
+    var ov = document.querySelector('.arckhe-journey-overlay');
     if (!ov) { return; }
     ov.style.display = 'none';
     ov.setAttribute('aria-hidden', 'true');
@@ -840,14 +840,14 @@
 
   function meterRow(label, scope, href) {
     var pr = progress(scope);
-    var item = el('li', { className: 'inema-journey-item' });
-    var meter = el('div', { className: 'inema-journey-meter inema-meter' });
+    var item = el('li', { className: 'arckhe-journey-item' });
+    var meter = el('div', { className: 'arckhe-journey-meter arckhe-meter' });
     var top = el('div', { style: 'display:flex;justify-content:space-between;gap:.5rem;margin-bottom:.25rem;font-size:.85rem' });
     var labelEl = href ? el('a', { href: href }, label) : el('span', {}, label);
     top.appendChild(labelEl);
-    top.appendChild(el('span', { className: 'inema-meter-count' }, pr.done + ' de ' + pr.total + ' (' + pr.pct + '%)'));
-    var bar = el('div', { className: 'inema-bar' });
-    var fill = el('div', { className: 'inema-bar__fill' }); fill.style.width = pr.pct + '%';
+    top.appendChild(el('span', { className: 'arckhe-meter-count' }, pr.done + ' de ' + pr.total + ' (' + pr.pct + '%)'));
+    var bar = el('div', { className: 'arckhe-bar' });
+    var fill = el('div', { className: 'arckhe-bar__fill' }); fill.style.width = pr.pct + '%';
     bar.appendChild(fill);
     meter.appendChild(top); meter.appendChild(bar);
     item.appendChild(meter);
@@ -860,9 +860,9 @@
     var man = getManifest();
 
     /* --- Progresso --- */
-    var secP = el('div', { className: 'inema-journey-sec' });
+    var secP = el('div', { className: 'arckhe-journey-sec' });
     secP.appendChild(el('h3', {}, 'Seu progresso'));
-    var listP = el('ul', { className: 'inema-journey-list' });
+    var listP = el('ul', { className: 'arckhe-journey-list' });
     listP.appendChild(meterRow('Curso inteiro', 'curso'));
     if (man && man.tracks) {
       man.tracks.forEach(function (t) {
@@ -872,12 +872,12 @@
         });
       });
     } else {
-      var tracks = document.querySelectorAll('[data-inema-track]');
+      var tracks = document.querySelectorAll('[data-arckhe-track]');
       var seenT = {};
-      for (var i = 0; i < tracks.length; i++) { var n = tracks[i].getAttribute('data-inema-track'); if (n && !seenT[n]) { seenT[n] = 1; listP.appendChild(meterRow('Trilha ' + n, 'trilha:' + n)); } }
-      var mods = document.querySelectorAll('[data-inema-module]');
+      for (var i = 0; i < tracks.length; i++) { var n = tracks[i].getAttribute('data-arckhe-track'); if (n && !seenT[n]) { seenT[n] = 1; listP.appendChild(meterRow('Trilha ' + n, 'trilha:' + n)); } }
+      var mods = document.querySelectorAll('[data-arckhe-module]');
       var seenM = {};
-      for (var k = 0; k < mods.length; k++) { var mid = mods[k].getAttribute('data-inema-module'); if (mid && !seenM[mid]) { seenM[mid] = 1; listP.appendChild(meterRow('Modulo ' + mid, 'modulo:' + mid)); } }
+      for (var k = 0; k < mods.length; k++) { var mid = mods[k].getAttribute('data-arckhe-module'); if (mid && !seenM[mid]) { seenM[mid] = 1; listP.appendChild(meterRow('Modulo ' + mid, 'modulo:' + mid)); } }
     }
     secP.appendChild(listP);
     mount.appendChild(secP);
@@ -885,51 +885,51 @@
     /* --- Continuar de onde parei --- */
     var meta = getMeta();
     if (meta.lastTopicAnchor || meta.lastScroll) {
-      var secR = el('div', { className: 'inema-journey-sec' });
+      var secR = el('div', { className: 'arckhe-journey-sec' });
       secR.appendChild(el('h3', {}, 'Continuar de onde parei'));
-      var row = el('div', { className: 'inema-journey-row' });
-      var btnR = el('button', { type: 'button', className: 'inema-journey-btn inema-journey-btn--primary' }, 'Continuar');
+      var row = el('div', { className: 'arckhe-journey-row' });
+      var btnR = el('button', { type: 'button', className: 'arckhe-journey-btn arckhe-journey-btn--primary' }, 'Continuar');
       btnR.addEventListener('click', function () { closeJourney(); resume(); });
       row.appendChild(btnR);
-      if (meta.lastModuleHref) { row.appendChild(el('span', { className: 'inema-journey-empty' }, 'Ultima pagina: ' + meta.lastModuleHref)); }
+      if (meta.lastModuleHref) { row.appendChild(el('span', { className: 'arckhe-journey-empty' }, 'Ultima pagina: ' + meta.lastModuleHref)); }
       secR.appendChild(row);
       mount.appendChild(secR);
     }
 
     /* --- Duvidas --- */
     var doubts = listDoubts();
-    var secD = el('div', { className: 'inema-journey-sec' });
+    var secD = el('div', { className: 'arckhe-journey-sec' });
     var headD = el('div', { style: 'display:flex;align-items:center;justify-content:space-between;gap:.5rem' });
     headD.appendChild(el('h3', { style: 'margin:0' }, 'Minhas duvidas (' + doubts.length + ')'));
-    var onlyOpen = el('label', { className: 'inema-journey-check' });
+    var onlyOpen = el('label', { className: 'arckhe-journey-check' });
     var chk = el('input', { type: 'checkbox' });
     onlyOpen.appendChild(chk); onlyOpen.appendChild(el('span', {}, 'so nao resolvidas'));
     headD.appendChild(onlyOpen);
     secD.appendChild(headD);
-    var listD = el('ul', { className: 'inema-journey-list', style: 'margin-top:.6rem' });
+    var listD = el('ul', { className: 'arckhe-journey-list', style: 'margin-top:.6rem' });
     function renderDoubts() {
       listD.textContent = '';
       var shown = 0;
       doubts.forEach(function (dt) {
         if (chk.checked && dt.resolved) { return; }
         shown++;
-        var it = el('li', { className: 'inema-journey-note' + (dt.resolved ? ' inema-jn-resolved' : '') });
-        if (dt.quote) { it.appendChild(el('div', { className: 'inema-jn-quote' }, dt.quote)); }
+        var it = el('li', { className: 'arckhe-journey-note' + (dt.resolved ? ' arckhe-jn-resolved' : '') });
+        if (dt.quote) { it.appendChild(el('div', { className: 'arckhe-jn-quote' }, dt.quote)); }
         var line = el('div', { style: 'display:flex;align-items:center;justify-content:space-between;gap:.5rem' });
         var label = dt.kind === 'topic' ? ('Topico: ' + dt.id) : (dt.note || 'Duvida no trecho');
         var back;
         if (dt.kind === 'topic') { back = el('a', { href: '#' + topicAnchorId(dt.id) }, label); back.addEventListener('click', function () { closeJourney(); }); }
-        else { back = el('span', { className: 'inema-jn-text' }, label); }
+        else { back = el('span', { className: 'arckhe-jn-text' }, label); }
         line.appendChild(back);
         if (dt.kind === 'topic') {
-          var rBtn = el('button', { type: 'button', className: 'inema-journey-btn' }, dt.resolved ? 'Reabrir' : 'Resolver');
+          var rBtn = el('button', { type: 'button', className: 'arckhe-journey-btn' }, dt.resolved ? 'Reabrir' : 'Resolver');
           rBtn.addEventListener('click', function () { setDoubtResolved(dt.id, !dt.resolved); dt.resolved = !dt.resolved; renderDoubts(); });
           line.appendChild(rBtn);
         }
         it.appendChild(line);
         listD.appendChild(it);
       });
-      if (!shown) { listD.appendChild(el('li', { className: 'inema-journey-empty' }, 'Nenhuma duvida por aqui.')); }
+      if (!shown) { listD.appendChild(el('li', { className: 'arckhe-journey-empty' }, 'Nenhuma duvida por aqui.')); }
     }
     chk.addEventListener('change', renderDoubts);
     renderDoubts();
@@ -938,17 +938,17 @@
 
     /* --- Notas --- */
     var allNotes = flatNotes();
-    var secN = el('div', { className: 'inema-journey-sec' });
+    var secN = el('div', { className: 'arckhe-journey-sec' });
     secN.appendChild(el('h3', {}, 'Minhas notas (' + allNotes.length + ')'));
-    var listN = el('ul', { className: 'inema-journey-list' });
-    if (!allNotes.length) { listN.appendChild(el('li', { className: 'inema-journey-empty' }, 'Selecione um trecho no texto para grifar ou anotar.')); }
+    var listN = el('ul', { className: 'arckhe-journey-list' });
+    if (!allNotes.length) { listN.appendChild(el('li', { className: 'arckhe-journey-empty' }, 'Selecione um trecho no texto para grifar ou anotar.')); }
     allNotes.forEach(function (rec) {
-      var it = el('li', { className: 'inema-journey-note' });
-      if (rec.quote) { it.appendChild(el('div', { className: 'inema-jn-quote' }, rec.quote)); }
-      if (rec.note) { it.appendChild(el('div', { className: 'inema-jn-text' }, rec.note)); }
-      var line = el('div', { className: 'inema-journey-row' });
-      line.appendChild(el('span', { className: 'inema-journey-empty' }, 'cor: ' + rec.color));
-      var del = el('button', { type: 'button', className: 'inema-journey-btn inema-journey-btn--danger' }, 'Excluir');
+      var it = el('li', { className: 'arckhe-journey-note' });
+      if (rec.quote) { it.appendChild(el('div', { className: 'arckhe-jn-quote' }, rec.quote)); }
+      if (rec.note) { it.appendChild(el('div', { className: 'arckhe-jn-text' }, rec.note)); }
+      var line = el('div', { className: 'arckhe-journey-row' });
+      line.appendChild(el('span', { className: 'arckhe-journey-empty' }, 'cor: ' + rec.color));
+      var del = el('button', { type: 'button', className: 'arckhe-journey-btn arckhe-journey-btn--danger' }, 'Excluir');
       del.addEventListener('click', function () { removeNote(rec.id); renderJourney(mount); });
       line.appendChild(del);
       it.appendChild(line);
@@ -958,12 +958,12 @@
     mount.appendChild(secN);
 
     /* --- Export / Import / Reset --- */
-    var secX = el('div', { className: 'inema-journey-sec' });
+    var secX = el('div', { className: 'arckhe-journey-sec' });
     secX.appendChild(el('h3', {}, 'Backup da jornada'));
-    var rowX = el('div', { className: 'inema-journey-row' });
-    var expBtn = el('button', { type: 'button', className: 'inema-journey-btn' }, 'Exportar .json');
+    var rowX = el('div', { className: 'arckhe-journey-row' });
+    var expBtn = el('button', { type: 'button', className: 'arckhe-journey-btn' }, 'Exportar .json');
     expBtn.addEventListener('click', function () { downloadJSON(); });
-    var impBtn = el('button', { type: 'button', className: 'inema-journey-btn' }, 'Importar .json');
+    var impBtn = el('button', { type: 'button', className: 'arckhe-journey-btn' }, 'Importar .json');
     var fileInput = el('input', { type: 'file', accept: 'application/json,.json', style: 'display:none' });
     impBtn.addEventListener('click', function () { fileInput.click(); });
     fileInput.addEventListener('change', function () {
@@ -976,7 +976,7 @@
       };
       reader.readAsText(file);
     });
-    var resetBtn = el('button', { type: 'button', className: 'inema-journey-btn inema-journey-btn--danger' }, 'Zerar');
+    var resetBtn = el('button', { type: 'button', className: 'arckhe-journey-btn arckhe-journey-btn--danger' }, 'Zerar');
     resetBtn.addEventListener('click', function () {
       if (window.confirm('Apagar TODO o seu progresso, duvidas e notas deste curso?')) {
         resetCourse(); rehydrateAll(); renderMeters(); updateJourneyBadge(); renderJourney(mount);
@@ -996,7 +996,7 @@
   }
 
   function topicAnchorId(topicKey) {
-    var sec = document.querySelector('[data-inema-topic="' + cssEsc(topicKey) + '"]');
+    var sec = document.querySelector('[data-arckhe-topic="' + cssEsc(topicKey) + '"]');
     if (sec && sec.id) { return sec.id; }
     var kp = keyParts(topicKey);
     return kp.topic || topicKey;
@@ -1006,13 +1006,13 @@
      CONTINUAR DE ONDE PAREI
      ======================================================================= */
   function topmostVisibleTopic() {
-    var els = document.querySelectorAll('[data-inema-topic]');
+    var els = document.querySelectorAll('[data-arckhe-topic]');
     var best = null, bestTop = Infinity;
     for (var i = 0; i < els.length; i++) {
       var r = els[i].getBoundingClientRect();
       if (r.bottom > 0 && r.top < bestTop) { bestTop = r.top; best = els[i]; }
     }
-    return best ? (best.id || best.getAttribute('data-inema-topic')) : null;
+    return best ? (best.id || best.getAttribute('data-arckhe-topic')) : null;
   }
 
   function reducedMotion() {
@@ -1049,8 +1049,8 @@
     var target = null;
     if (meta.lastTopicAnchor) {
       target = document.getElementById(meta.lastTopicAnchor) ||
-               document.querySelector('[data-inema-topic$="#' + meta.lastTopicAnchor + '"]') ||
-               document.querySelector('[data-inema-topic="' + cssEsc(meta.lastTopicAnchor) + '"]');
+               document.querySelector('[data-arckhe-topic$="#' + meta.lastTopicAnchor + '"]') ||
+               document.querySelector('[data-arckhe-topic="' + cssEsc(meta.lastTopicAnchor) + '"]');
     }
     if (target) {
       openAncestors(target);
@@ -1150,7 +1150,7 @@
 
   function downloadJSON() {
     var str = exportJSON();
-    var name = 'inema-' + S.courseId + '-' + new Date().toISOString().slice(0, 10) + '.json';
+    var name = 'arckhe-' + S.courseId + '-' + new Date().toISOString().slice(0, 10) + '.json';
     try {
       var blob = new Blob([str], { type: 'application/json' });
       var url = URL.createObjectURL(blob);
@@ -1172,7 +1172,7 @@
      ======================================================================= */
   function legacyTheme() {
     try { if (rawGet('theme') === 'light') { return 'claro'; } } catch (e) { }
-    return 'inema-dark';
+    return 'arckhe-dark';
   }
 
   function migratePrefs(p) {
@@ -1203,12 +1203,12 @@
     var d = document.documentElement;
     var dark = p.theme !== 'claro';
     if (dark) { d.classList.add('dark'); } else { d.classList.remove('dark'); }
-    if (p.theme && p.theme !== 'inema-dark' && p.theme !== 'claro') { d.setAttribute('data-theme', p.theme); }
+    if (p.theme && p.theme !== 'arckhe-dark' && p.theme !== 'claro') { d.setAttribute('data-theme', p.theme); }
     else { d.removeAttribute('data-theme'); }
     d.style.colorScheme = (p.theme === 'claro' || p.theme === 'sepia') ? 'light' : 'dark';
     d.setAttribute('data-font', p.font);
     d.style.setProperty('--font-body', FONT_FAMILIES[p.font] || FONT_FAMILIES.inter);
-    d.style.setProperty('--inema-font-scale', p.fontScale);
+    d.style.setProperty('--arckhe-font-scale', p.fontScale);
     d.style.setProperty('--fs-root', p.fontScale + '%');
     d.style.fontSize = p.fontScale + '%';
     d.style.setProperty('--measure', p.lineWidth + 'ch');
@@ -1234,7 +1234,7 @@
     savePrefs(p);
     applyPrefs();
     syncAppearanceUI();
-    emit('inema:progress', { kind: 'prefs', prefs: p });
+    emit('arckhé:progress', { kind: 'prefs', prefs: p });
     return p;
   }
 
@@ -1256,12 +1256,12 @@
 
   function syncAppearanceUI() {
     var p = getPrefs();
-    reflect('[data-inema-set-theme]', 'data-inema-set-theme', p.theme);
-    reflect('[data-inema-set-font]', 'data-inema-set-font', p.font);
-    reflect('[data-inema-set-fontscale]', 'data-inema-set-fontscale', String(p.fontScale));
-    reflect('[data-inema-set-linewidth]', 'data-inema-set-linewidth', String(p.lineWidth));
-    reflect('[data-inema-set-leading]', 'data-inema-set-leading', String(p.leading));
-    reflect('[data-inema-set-accent]', 'data-inema-set-accent', p.accent);
+    reflect('[data-arckhe-set-theme]', 'data-arckhe-set-theme', p.theme);
+    reflect('[data-arckhe-set-font]', 'data-arckhe-set-font', p.font);
+    reflect('[data-arckhe-set-fontscale]', 'data-arckhe-set-fontscale', String(p.fontScale));
+    reflect('[data-arckhe-set-linewidth]', 'data-arckhe-set-linewidth', String(p.lineWidth));
+    reflect('[data-arckhe-set-leading]', 'data-arckhe-set-leading', String(p.leading));
+    reflect('[data-arckhe-set-accent]', 'data-arckhe-set-accent', p.accent);
     /* mantem os icones sol/lua do v1 coerentes */
     var di = document.getElementById('theme-toggle-dark-icon');
     var li = document.getElementById('theme-toggle-light-icon');
@@ -1288,24 +1288,24 @@
     checks[id] = { choice: choice, correct: correct, ts: Date.now() };
     setChecks(checks);
     paintCheck(id, choice);
-    emit('inema:progress', { kind: 'check', id: id });
+    emit('arckhé:progress', { kind: 'check', id: id });
     return { correct: correct };
   }
 
   function paintCheck(id, choice) {
-    var box = document.querySelector('[data-inema-check="' + cssEsc(id) + '"]');
+    var box = document.querySelector('[data-arckhe-check="' + cssEsc(id) + '"]');
     if (!box) { return; }
     var def = S.checks[id] || {};
-    var opts = box.querySelectorAll('[data-inema-check-option]');
+    var opts = box.querySelectorAll('[data-arckhe-check-option]');
     for (var i = 0; i < opts.length; i++) {
-      var val = opts[i].getAttribute('data-inema-check-option');
+      var val = opts[i].getAttribute('data-arckhe-check-option');
       opts[i].classList.remove('is-correct', 'is-wrong', 'is-chosen');
       if (choice == null) { continue; }
       if (String(val) === String(choice)) { opts[i].classList.add('is-chosen'); }
       if (def.answer != null && String(val) === String(def.answer)) { opts[i].classList.add('is-correct'); }
       else if (String(val) === String(choice)) { opts[i].classList.add('is-wrong'); }
     }
-    var fb = box.querySelector('[data-inema-check-feedback]');
+    var fb = box.querySelector('[data-arckhe-check-feedback]');
     if (fb && choice != null && def.explain) {
       var msg = def.explain[choice];
       if (msg == null) { msg = def.explain[String(choice)]; }
@@ -1317,12 +1317,12 @@
      TOC + scrollspy
      ======================================================================= */
   function setupTOC() {
-    var toc = document.querySelector('[data-inema-toc]');
-    var counter = document.querySelector('[data-inema-section-counter]');
-    var topics = Array.prototype.slice.call(document.querySelectorAll('[data-inema-topic]'));
+    var toc = document.querySelector('[data-arckhe-toc]');
+    var counter = document.querySelector('[data-arckhe-section-counter]');
+    var topics = Array.prototype.slice.call(document.querySelectorAll('[data-arckhe-topic]'));
     if (!topics.length) { return; }
     var total = topics.length;
-    setSlotAll('.inema-toc-total', total);
+    setSlotAll('.arckhe-toc-total', total);
     if (!window.IntersectionObserver) { return; }
     var links = toc ? Array.prototype.slice.call(toc.querySelectorAll('a[href^="#"]')) : [];
     var io = new IntersectionObserver(function (entries) {
@@ -1330,7 +1330,7 @@
         if (!en.isIntersecting) { return; }
         var id = en.target.id;
         var pos = topics.indexOf(en.target) + 1;
-        setSlotAll('.inema-toc-pos', pos);
+        setSlotAll('.arckhe-toc-pos', pos);
         if (counter) { counter.textContent = 'Secao ' + pos + ' de ' + total; }
         links.forEach(function (a) {
           var on = a.getAttribute('href') === ('#' + id);
@@ -1350,7 +1350,7 @@
     var pr = progress('curso');
     var openDoubts = 0;
     listDoubts().forEach(function (d) { if (!d.resolved) { openDoubts++; } });
-    var badges = document.querySelectorAll('[data-inema-journey-badge], .inema-journey-badge');
+    var badges = document.querySelectorAll('[data-arckhe-journey-badge], .arckhe-journey-badge');
     for (var i = 0; i < badges.length; i++) {
       var b = badges[i];
       b.textContent = pr.pct + '%';
@@ -1365,7 +1365,7 @@
      ======================================================================= */
   function notify(msg, ms) {
     try {
-      var t = el('div', { className: 'inema-toast', role: 'status', 'aria-live': 'polite' });
+      var t = el('div', { className: 'arckhe-toast', role: 'status', 'aria-live': 'polite' });
       t.appendChild(el('span', {}, msg));
       var close = el('button', { type: 'button', 'aria-label': 'Fechar' }, '×');
       close.addEventListener('click', function () { if (t.parentNode) { t.parentNode.removeChild(t); } });
@@ -1425,26 +1425,26 @@
   function onDocClick(e) {
     var t = e.target;
 
-    var readBtn = closestAttr(t, 'data-inema-read-toggle');
+    var readBtn = closestAttr(t, 'data-arckhe-read-toggle');
     if (readBtn) { e.preventDefault(); var rid = toggleIdFor(readBtn); markRead(rid, !isRead(rid)); return; }
 
-    var doubtBtn = closestAttr(t, 'data-inema-doubt-toggle');
+    var doubtBtn = closestAttr(t, 'data-arckhe-doubt-toggle');
     if (doubtBtn) { e.preventDefault(); toggleDoubt(doubtIdFor(doubtBtn)); return; }
 
-    var opt = closestAttr(t, 'data-inema-check-option');
-    if (opt) { var box = opt.closest('[data-inema-check]'); if (box) { submitCheck(box.getAttribute('data-inema-check'), opt.getAttribute('data-inema-check-option')); } return; }
+    var opt = closestAttr(t, 'data-arckhe-check-option');
+    if (opt) { var box = opt.closest('[data-arckhe-check]'); if (box) { submitCheck(box.getAttribute('data-arckhe-check'), opt.getAttribute('data-arckhe-check-option')); } return; }
 
-    var journeyOpen = closestAttr(t, 'data-inema-journey-open');
+    var journeyOpen = closestAttr(t, 'data-arckhe-journey-open');
     if (journeyOpen) { e.preventDefault(); openJourney(); return; }
 
-    var resumeBtn = closestAttr(t, 'data-inema-resume');
+    var resumeBtn = closestAttr(t, 'data-arckhe-resume');
     if (resumeBtn) { e.preventDefault(); resume(); return; }
 
     /* aparencia: toggle do painel */
-    var apTog = closestAttr(t, 'data-inema-appearance-toggle');
+    var apTog = closestAttr(t, 'data-arckhe-appearance-toggle');
     if (apTog) {
       e.preventDefault();
-      var sel = apTog.getAttribute('data-inema-appearance-toggle') || '[data-inema-appearance]';
+      var sel = apTog.getAttribute('data-arckhe-appearance-toggle') || '[data-arckhe-appearance]';
       var panel = document.querySelector(sel);
       if (panel) {
         var open = panel.classList.toggle('is-open');
@@ -1455,30 +1455,30 @@
 
     /* botoes de preferencia */
     var pmap = [
-      ['data-inema-set-theme', 'theme'], ['data-inema-set-font', 'font'],
-      ['data-inema-set-fontscale', 'fontScale'], ['data-inema-set-linewidth', 'lineWidth'],
-      ['data-inema-set-leading', 'leading'], ['data-inema-set-accent', 'accent']
+      ['data-arckhe-set-theme', 'theme'], ['data-arckhe-set-font', 'font'],
+      ['data-arckhe-set-fontscale', 'fontScale'], ['data-arckhe-set-linewidth', 'lineWidth'],
+      ['data-arckhe-set-leading', 'leading'], ['data-arckhe-set-accent', 'accent']
     ];
     for (var i = 0; i < pmap.length; i++) {
       var b = closestAttr(t, pmap[i][0]);
       if (b) { e.preventDefault(); setPref(pmap[i][1], b.getAttribute(pmap[i][0])); return; }
     }
-    var cyc = closestAttr(t, 'data-inema-cycle');
-    if (cyc) { e.preventDefault(); cyclePref(cyc.getAttribute('data-inema-cycle')); return; }
+    var cyc = closestAttr(t, 'data-arckhe-cycle');
+    if (cyc) { e.preventDefault(); cyclePref(cyc.getAttribute('data-arckhe-cycle')); return; }
 
     /* popover: swatch / nota / copiar */
-    var sw = closestAttr(t, 'data-inema-swatch');
+    var sw = closestAttr(t, 'data-arckhe-swatch');
     if (sw) {
       e.preventDefault();
       var range = currentRange();
-      if (range) { highlight(range, { color: sw.getAttribute('data-inema-swatch') }); }
+      if (range) { highlight(range, { color: sw.getAttribute('data-arckhe-swatch') }); }
       clearSelection(); hidePopover();
       return;
     }
-    var act = closestAttr(t, 'data-inema-act');
+    var act = closestAttr(t, 'data-arckhe-act');
     if (act) {
       e.preventDefault();
-      var kind = act.getAttribute('data-inema-act');
+      var kind = act.getAttribute('data-arckhe-act');
       var rg = currentRange();
       if (kind === 'copy' && rg) { copyText(rg.toString()); clearSelection(); hidePopover(); return; }
       if (kind === 'note' && rg) {
@@ -1493,7 +1493,7 @@
     var mAct = closestAttr(t, 'data-mark-act');
     if (mAct) {
       e.preventDefault();
-      var menu = mAct.closest('.inema-marknote');
+      var menu = mAct.closest('.arckhe-marknote');
       var mid = menu ? menu.getAttribute('data-mark-id') : null;
       if (mid && mAct.getAttribute('data-mark-act') === 'remove') { removeNote(mid); }
       else if (mid && mAct.getAttribute('data-mark-act') === 'note') {
@@ -1506,17 +1506,17 @@
       return;
     }
 
-    var hitMark = closestClass(t, 'inema-hl');
+    var hitMark = closestClass(t, 'arckhe-hl');
     if (hitMark) { e.preventDefault(); openMarkMenu(hitMark); return; }
 
     /* clique fora fecha popovers/menus/paineis */
     closeMarkMenu();
-    if (!closestClass(t, 'inema-selpop')) { /* selecao cuida do popover */ }
-    var openPanels = document.querySelectorAll('[data-inema-appearance].is-open');
+    if (!closestClass(t, 'arckhe-selpop')) { /* selecao cuida do popover */ }
+    var openPanels = document.querySelectorAll('[data-arckhe-appearance].is-open');
     for (var q = 0; q < openPanels.length; q++) {
-      if (!openPanels[q].contains(t) && !closestAttr(t, 'data-inema-appearance-toggle')) {
+      if (!openPanels[q].contains(t) && !closestAttr(t, 'data-arckhe-appearance-toggle')) {
         openPanels[q].classList.remove('is-open');
-        var tog = document.querySelector('[data-inema-appearance-toggle]');
+        var tog = document.querySelector('[data-arckhe-appearance-toggle]');
         if (tog) { tog.setAttribute('aria-expanded', 'false'); }
       }
     }
@@ -1548,7 +1548,7 @@
     document.addEventListener('mouseup', onSel, false);
     document.addEventListener('touchend', onSel, false);
     document.addEventListener('mousedown', function (e) {
-      if (!closestClass(e.target, 'inema-selpop')) {
+      if (!closestClass(e.target, 'arckhe-selpop')) {
         var sel = window.getSelection && window.getSelection();
         if (!sel || sel.isCollapsed) { hidePopover(); }
       }
@@ -1562,7 +1562,7 @@
     if (themeToggle) {
       themeToggle.addEventListener('click', function () {
         var p = getPrefs();
-        setPref('theme', p.theme === 'claro' ? 'inema-dark' : 'claro');
+        setPref('theme', p.theme === 'claro' ? 'arckhe-dark' : 'claro');
       }, false);
     }
     /* reaplica prefs em mudanca do sistema (reduced motion nao override) */
@@ -1586,7 +1586,7 @@
     if (S.ephemeral) { showEphemeralNotice(); }
     if (opts.autoResume) { resume(); }
     S.inited = true;
-    emit('inema:progress', { kind: 'init', progress: progress('curso') });
+    emit('arckhé:progress', { kind: 'init', progress: progress('curso') });
     return API;
   }
 
