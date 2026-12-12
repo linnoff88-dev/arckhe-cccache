@@ -31,7 +31,7 @@
 
 ## Nav (idêntico em TODAS as páginas — erro #13)
 
-Logo ARCKHÉ AI + `ARCKHÉ AI.CLUB` (`text-sky-400`, link `https://linnoff88-dev.github.io/arckhe-cccache`) + 3 botões de trilha + theme toggle. Trilha ativa destacada. Links relativos por profundidade:
+Logo ARCKHÉ AI + `ARCKHÉ AI` (`text-sky-400`, link `https://linnoff88-dev.github.io/arckhe-cccache/arckhe-cccache`) + 3 botões de trilha + theme toggle. Trilha ativa destacada. Links relativos por profundidade:
 
 - Da **landing** (raiz): `curso/trilha1/index.html`, `curso/trilha2/index.html`, `curso/trilha3/index.html`
 - De uma **página em `curso/trilhaN/`**: `../trilha1/index.html`, `../trilha2/index.html`, `../trilha3/index.html`, e a landing em `../../index.html`
@@ -170,7 +170,7 @@ Cada agente ajusta a forma exata ao LEARN-LAYER §1.7/§3.9, mas mantém estes `
 ## Checklist de consistência entre agentes (conferir antes de entregar cada página)
 1. `courseId = cccache` no `<meta name="arckhe-course">` e no namespace.
 2. Manifesto IDÊNTICO (o JSON acima) no `<head>` de toda página.
-3. Nav idêntico (3 trilhas + ARCKHÉ AI.CLUB sky + theme toggle), links relativos certos pela profundidade.
+3. Nav idêntico (3 trilhas + ARCKHÉ AI sky + theme toggle), links relativos certos pela profundidade.
 4. `../../assets/learn.css` e `../../assets/learn.js` nas páginas de `curso/trilhaN/`; `assets/...` na landing.
 5. Cores: T1 emerald, T2 blue, T3 purple.
 6. Cada módulo: ≥6 tópicos, 500–800 linhas, ≥1 SVG futurista inline, variedade de componentes; módulos técnicos/práticos com ≥1 exemplo copy-run; módulos de fundamento definem termos inline.
