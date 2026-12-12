@@ -60,7 +60,7 @@
   function rawRemove(k) { try { window.localStorage.removeItem(k); } catch (e) { } }
 
   function probeStorage() {
-    var probe = '__arckhé_probe__';
+    var probe = '__ARCKHÉ_probe__';
     try {
       window.localStorage.setItem(probe, '1');
       var ok = window.localStorage.getItem(probe) === '1';
@@ -108,7 +108,7 @@
   function removeKey(key) { delete S.mem[key]; if (!S.ephemeral) { rawRemove(key); } }
 
   /* ---------- chaves namespaced por curso ---------- */
-  function nk(sub) { return 'arckhé.' + S.courseId + '.' + sub; }
+  function nk(sub) { return 'ARCKHÉ.' + S.courseId + '.' + sub; }
   function getRead() { return storageGet(nk('read'), {}); }
   function setRead(v) { return storageSet(nk('read'), v); }
   function getDoubts() { return storageGet(nk('doubts'), {}); }
@@ -271,8 +271,8 @@
     saveCheckpoint(sec ? sec.id : null);
     celebrateIfComplete();
     var pr = progress('curso');
-    emit('arckhé:read', { id: id, read: bool, progress: pr });
-    emit('arckhé:progress', { kind: 'read', id: id, progress: pr });
+    emit('ARCKHÉ:read', { id: id, read: bool, progress: pr });
+    emit('ARCKHÉ:progress', { kind: 'read', id: id, progress: pr });
     updateJourneyBadge();
   }
 
@@ -367,7 +367,7 @@
     else { d[id] = { ts: Date.now(), resolved: false }; active = true; }
     setDoubts(d);
     paintDoubtControls(id);
-    emit('arckhé:doubt', { id: id, active: active, kind: 'topic' });
+    emit('ARCKHÉ:doubt', { id: id, active: active, kind: 'topic' });
     updateJourneyBadge();
     return active;
   }
@@ -377,7 +377,7 @@
     if (!d[id]) { d[id] = { ts: Date.now(), resolved: false }; }
     d[id].resolved = !!bool;
     setDoubts(d);
-    emit('arckhé:doubt', { id: id, resolved: !!bool, kind: 'topic' });
+    emit('ARCKHÉ:doubt', { id: id, resolved: !!bool, kind: 'topic' });
     updateJourneyBadge();
     return d[id];
   }
@@ -576,8 +576,8 @@
     notes[blockId].push(rec);
     applyRecord(block, rec);
     setNotes(notes);
-    emit('arckhé:note', { id: rec.id, color: color, hasNote: note != null, blockId: blockId });
-    if (color === 'doubt') { emit('arckhé:doubt', { id: rec.id, kind: 'note' }); updateJourneyBadge(); }
+    emit('ARCKHÉ:note', { id: rec.id, color: color, hasNote: note != null, blockId: blockId });
+    if (color === 'doubt') { emit('ARCKHÉ:doubt', { id: rec.id, kind: 'note' }); updateJourneyBadge(); }
     return rec.id;
   }
 
@@ -599,7 +599,7 @@
     for (var i = 0; i < marks.length; i++) {
       if (f.rec.note != null) { marks[i].setAttribute('data-arckhe-hasnote', '1'); marks[i].setAttribute('data-has-note', 'true'); }
     }
-    emit('arckhé:note', { id: id, hasNote: f.rec.note != null, blockId: f.blockId });
+    emit('ARCKHÉ:note', { id: id, hasNote: f.rec.note != null, blockId: f.blockId });
     return true;
   }
 
@@ -621,7 +621,7 @@
       if (rec.note != null) { mk.setAttribute('data-arckhe-hasnote', '1'); mk.setAttribute('data-has-note', 'true'); }
       else { mk.removeAttribute('data-arckhe-hasnote'); mk.removeAttribute('data-has-note'); }
     }
-    emit('arckhé:note', { id: id, color: rec.color, hasNote: rec.note != null, blockId: f.blockId });
+    emit('ARCKHÉ:note', { id: id, color: rec.color, hasNote: rec.note != null, blockId: f.blockId });
     return true;
   }
 
@@ -638,7 +638,7 @@
       parent.removeChild(mk);
       if (parent.normalize) { parent.normalize(); }
     }
-    emit('arckhé:note', { id: id, removed: true, blockId: f.blockId });
+    emit('ARCKHÉ:note', { id: id, removed: true, blockId: f.blockId });
     updateJourneyBadge();
     return true;
   }
@@ -1234,7 +1234,7 @@
     savePrefs(p);
     applyPrefs();
     syncAppearanceUI();
-    emit('arckhé:progress', { kind: 'prefs', prefs: p });
+    emit('ARCKHÉ:progress', { kind: 'prefs', prefs: p });
     return p;
   }
 
@@ -1288,7 +1288,7 @@
     checks[id] = { choice: choice, correct: correct, ts: Date.now() };
     setChecks(checks);
     paintCheck(id, choice);
-    emit('arckhé:progress', { kind: 'check', id: id });
+    emit('ARCKHÉ:progress', { kind: 'check', id: id });
     return { correct: correct };
   }
 
@@ -1586,7 +1586,7 @@
     if (S.ephemeral) { showEphemeralNotice(); }
     if (opts.autoResume) { resume(); }
     S.inited = true;
-    emit('arckhé:progress', { kind: 'init', progress: progress('curso') });
+    emit('ARCKHÉ:progress', { kind: 'init', progress: progress('curso') });
     return API;
   }
 

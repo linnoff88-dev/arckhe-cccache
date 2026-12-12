@@ -7,7 +7,7 @@
 
 ## Identidade do curso
 
-- **courseId (meta `arckhe-course` e namespace `arckhé.<courseId>`):** `cccache`
+- **courseId (meta `arckhe-course` e namespace `ARCKHÉ.<courseId>`):** `cccache`
 - **Título:** `cccache — Prompt Caching no Claude Code`
 - **Subtítulo/promessa:** Entenda de verdade o cache que roda por baixo quando você conversa com o Claude Code — o que reaproveita, o que quebra, e como pagar 10% em vez de 100% pelo contexto.
 - **Público:** quem usa o Claude Code no dia a dia e quer economia, velocidade e contexto controlado (não precisa ser dev de API).
